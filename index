@@ -1,0 +1,1826 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>PROMPT.HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#020617;color:#cbd5e1}
+
+.nav-btn{transition:all .15s;cursor:pointer;border-left:2px solid transparent;border-radius:0 .5rem .5rem 0}
+.nav-btn:hover{background:rgba(99,102,241,.1)}
+.nav-btn.active{background:rgba(99,102,241,.18);border-left-color:#6366f1}
+
+.tab-panel{display:none}.tab-panel.active{display:flex}
+
+.sc::-webkit-scrollbar{width:3px}.sc::-webkit-scrollbar-track{background:transparent}.sc::-webkit-scrollbar-thumb{background:#1e293b;border-radius:4px}
+
+/* Fields */
+.fld{width:100%;background:rgba(15,23,42,.9);border:1px solid #1e293b;border-radius:.5rem;padding:.6rem .875rem;font-size:.875rem;color:#e2e8f0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.fld::placeholder{color:#334155}
+.fld:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;padding-right:2rem}
+select.fld option{background:#0f172a;color:#e2e8f0}
+
+/* Section label */
+.sec-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;border:1px solid #1e293b;font-size:.72rem;font-weight:500;color:#64748b;cursor:pointer;transition:all .13s;user-select:none;white-space:nowrap;line-height:1.4}
+.chip:hover{border-color:rgba(99,102,241,.45);color:#a5b4fc}
+.chip.on-i{background:rgba(99,102,241,.15);border-color:rgba(99,102,241,.4);color:#a5b4fc}
+.chip.on-p{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.35);color:#f9a8d4}
+.chip.on-e{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+.chip.on-a{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);color:#fcd34d}
+.chip.on-sky{background:rgba(14,165,233,.1);border-color:rgba(14,165,233,.35);color:#7dd3fc}
+
+/* Chip group label */
+.chip-group-label{font-size:10px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;margin-top:10px}
+
+/* Output */
+.out-pre{font-family:'JetBrains Mono',monospace;font-size:.68rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:#94a3b8}
+
+/* Logo shimmer */
+.logo-txt{background:linear-gradient(90deg,#818cf8,#c4b5fd,#818cf8);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-200% center}}
+
+.copy-ok{background:rgba(16,185,129,.12)!important;border-color:rgba(16,185,129,.35)!important;color:#6ee7b7!important}
+@keyframes gl{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}50%{box-shadow:0 0 16px 4px rgba(99,102,241,.3)}}
+.do-glow{animation:gl .65s ease}
+.cs-bg{background:radial-gradient(ellipse at 30% 40%,rgba(99,102,241,.06) 0%,transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(168,85,247,.04) 0%,transparent 55%)}
+
+/* Divider */
+.form-divider{border:none;border-top:1px solid #0f172a;margin:4px 0}
+
+/* ═══ RESPONSIVE ═══ */
+#mob-topbar{display:none}#mob-tabnav{display:none}#mob-bottomnav{display:none}#desktop-sidebar{display:flex}
+.split{display:flex;flex-direction:row;height:100%;width:100%}
+.pane-l{width:50%;height:100%;overflow-y:auto;border-right:1px solid #1e293b}
+.pane-r{width:50%;height:100%;display:flex;flex-direction:column}
+
+/* Mobile tab nav */
+.mob-tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;padding:8px 2px;border-radius:8px;transition:all .15s;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:52px}
+.mob-tab-btn svg{flex-shrink:0}
+.mob-tab-btn span{font-size:9px;font-weight:600;line-height:1}
+
+@media(max-width:767px){
+  html,body{overflow:hidden;height:100%;height:100svh}
+  #mob-topbar{display:flex}
+  #mob-tabnav{display:flex}
+  #desktop-sidebar{display:none!important}
+  #main-ws{
+    position:fixed;
+    top:48px;
+    left:0;right:0;
+    bottom:60px;
+    height:auto!important;
+    overflow:hidden;
+    margin-top:0!important;
+  }
+  .split{flex-direction:column;height:100%}
+  .pane-l{width:100%;height:100%;border-right:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .pane-r{width:100%;height:100%;overflow:hidden}
+  .mob-form .pane-l{display:flex!important;flex-direction:column}
+  .mob-form .pane-r{display:none!important}
+  .mob-out .pane-l{display:none!important}
+  .mob-out .pane-r{display:flex!important}
+  .desk-only{display:none!important}
+}
+@media(min-width:768px){
+  .pane-l,.pane-r{display:flex!important;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ INLINE SVG SPRITES — zero CDN ═══ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+</svg>
+
+<div style="display:flex;height:100svh;width:100vw;overflow:hidden" id="app">
+
+<!-- ═══ MOBILE TOP BAR ═══ -->
+<div id="mob-topbar" style="position:fixed;top:0;left:0;right:0;z-index:50;background:#020617;border-bottom:1px solid #1e293b;display:none;flex-direction:column">
+  <!-- Row 1: Logo + Form/Prompt toggle -->
+  <div style="height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:28px;height:28px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.3);border-radius:8px;display:flex;align-items:center;justify-content:center">
+        <svg width="13" height="13" style="color:#818cf8"><use href="#i-zap"/></svg>
+      </div>
+      <span class="logo-txt" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em">PROMPT.HUB</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:2px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:3px">
+      <button id="mob-form-btn" onclick="mobToggle('form')" style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:600;background:rgba(99,102,241,.2);color:#a5b4fc;transition:all .15s;cursor:pointer">Form</button>
+      <button id="mob-out-btn"  onclick="mobToggle('out')"  style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:600;color:#475569;transition:all .15s;cursor:pointer">Prompt ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MOBILE TAB NAV (bottom fixed) ═══ -->
+<div id="mob-tabnav" style="position:fixed;bottom:0;left:0;right:0;z-index:50;height:60px;background:#020617;border-top:1px solid #1e293b;display:none;align-items:stretch;padding:4px 2px;gap:2px">
+  <button class="mob-tab-btn" id="mob-brand"    onclick="switchTab('brand')"    style="color:#6366f1">
+    <svg width="18" height="18"><use href="#i-layers"/></svg><span>Brand</span>
+  </button>
+  <button class="mob-tab-btn" id="mob-trend"    onclick="switchTab('trend')"    style="color:#475569">
+    <svg width="18" height="18"><use href="#i-trend"/></svg><span>Trend</span>
+  </button>
+  <button class="mob-tab-btn" id="mob-script"   onclick="switchTab('script')"   style="color:#475569">
+    <svg width="18" height="18"><use href="#i-film"/></svg><span>Script</span>
+  </button>
+  <button class="mob-tab-btn" id="mob-cal"      onclick="switchTab('calendar')" style="color:#475569">
+    <svg width="18" height="18"><use href="#i-cal"/></svg><span>Calendar</span>
+  </button>
+  <button class="mob-tab-btn" id="mob-audit"    onclick="switchTab('audit')"    style="color:#475569">
+    <svg width="18" height="18"><use href="#i-chart"/></svg><span>Audit</span>
+  </button>
+</div>
+
+<!-- ═══ DESKTOP SIDEBAR ═══ -->
+<aside id="desktop-sidebar" style="width:220px;flex-shrink:0;background:#020617;border-right:1px solid #1e293b;display:flex;flex-direction:column;height:100%">
+  <div style="padding:16px;border-bottom:1px solid #1e293b;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:30px;height:30px;background:rgba(99,102,241,.18);border:1px solid rgba(99,102,241,.3);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="14" height="14" style="color:#818cf8"><use href="#i-zap"/></svg>
+      </div>
+      <div>
+        <div class="logo-txt" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.12em">PROMPT.HUB</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#334155;letter-spacing:.1em;margin-top:1px">NO-API PROMPT FACTORY</div>
+      </div>
+    </div>
+  </div>
+  <nav style="flex:1;padding:10px 8px;overflow-y:auto">
+    <button onclick="switchTab('brand')"    id="nav-brand"    class="nav-btn active" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;text-align:left;border-radius:8px"><svg width="15" height="15" style="color:#818cf8;flex-shrink:0"><use href="#i-layers"/></svg><div><div style="font-size:13px;font-weight:500;color:#f1f5f9;line-height:1.1">Brand Matrix</div><div style="font-size:10px;color:#475569;margin-top:2px">Global context</div></div></button>
+    <button onclick="switchTab('trend')"    id="nav-trend"    class="nav-btn"        style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;text-align:left;border-radius:8px"><svg width="15" height="15" style="color:#a855f7;flex-shrink:0"><use href="#i-trend"/></svg><div><div style="font-size:13px;font-weight:500;color:#f1f5f9;line-height:1.1">Trend Jacking</div><div style="font-size:10px;color:#475569;margin-top:2px">Viral ideation</div></div></button>
+    <button onclick="switchTab('script')"   id="nav-script"   class="nav-btn"        style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;text-align:left;border-radius:8px"><svg width="15" height="15" style="color:#ec4899;flex-shrink:0"><use href="#i-film"/></svg><div><div style="font-size:13px;font-weight:500;color:#f1f5f9;line-height:1.1">Script Architect</div><div style="font-size:10px;color:#475569;margin-top:2px">Hook-to-CTA</div></div></button>
+    <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn"        style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;text-align:left;border-radius:8px"><svg width="15" height="15" style="color:#0ea5e9;flex-shrink:0"><use href="#i-cal"/></svg><div><div style="font-size:13px;font-weight:500;color:#f1f5f9;line-height:1.1">Content Calendar</div><div style="font-size:10px;color:#475569;margin-top:2px">Pillar planning</div></div></button>
+    <button onclick="switchTab('audit')"    id="nav-audit"    class="nav-btn"        style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;text-align:left;border-radius:8px"><svg width="15" height="15" style="color:#10b981;flex-shrink:0"><use href="#i-chart"/></svg><div><div style="font-size:13px;font-weight:500;color:#f1f5f9;line-height:1.1">Analytics &amp; Audit</div><div style="font-size:10px;color:#475569;margin-top:2px">Diagnostic engine</div></div></button>
+  </nav>
+  <div style="padding:12px 16px;border-top:1px solid #1e293b;flex-shrink:0;display:flex;align-items:center;gap:8px">
+    <div id="sdot" style="width:7px;height:7px;border-radius:50%;background:#1e293b;flex-shrink:0"></div>
+    <span id="stxt" style="font-size:11px;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No brand loaded</span>
+  </div>
+</aside>
+
+<!-- ═══ MAIN WORKSPACE ═══ -->
+<main id="main-ws" style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#040c1a;min-width:0">
+
+  <!-- Desktop header -->
+  <div class="desk-only" style="height:46px;flex-shrink:0;background:#020617;border-bottom:1px solid #1e293b;display:flex;align-items:center;justify-content:space-between;padding:0 24px">
+    <div>
+      <div id="pg-title" style="font-size:13.5px;font-weight:600;color:#f1f5f9;line-height:1.1">Brand Matrix</div>
+      <div id="pg-sub"   style="font-size:11px;color:#475569;margin-top:2px">Define your brand's global context — this powers every tab.</div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#334155;border:1px solid #1e293b;border-radius:6px;padding:3px 8px">v5.0</div>
+  </div>
+
+  <!-- Panels container -->
+  <div style="flex:1;overflow:hidden">
+
+    <!-- ══════════════════════════════════
+         TAB 1: BRAND MATRIX
+    ══════════════════════════════════ -->
+    <div id="panel-brand" class="tab-panel active" style="height:100%">
+      <div id="brand-split" class="split mob-form">
+
+        <!-- ── FORM PANE ── -->
+        <div class="pane-l sc" style="padding:20px;flex-direction:column;gap:18px">
+
+          <!-- Brand Name -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#818cf8"><use href="#i-bookmark"/></svg> Brand / Creator Name</div>
+            <input id="f-name" type="text" placeholder="e.g. Nova Skin Co. / @zodiac.daily" class="fld" oninput="buildPrompt()"/>
+          </div>
+
+          <!-- Region -->
+          <div>
+            <div class="sec-label">
+              <svg width="12" height="12" style="color:#f59e0b"><use href="#i-globe"/></svg> Target Region / Market
+              <span style="color:#f59e0b;font-size:10px;font-weight:700;margin-left:2px">(CRITICAL)</span>
+            </div>
+            <select id="f-region" class="fld" onchange="buildPrompt()">
+              <option value="">— Select your primary market —</option>
+              <option value="Indonesia / Southeast Asia">🇮🇩  Indonesia / Southeast Asia</option>
+              <option value="Australia / Oceania">🇦🇺  Australia / Oceania</option>
+              <option value="North America / US &amp; Canada">🇺🇸  North America / US &amp; Canada</option>
+              <option value="Global / Universal Audience">🌍  Global / Universal Audience</option>
+            </select>
+          </div>
+
+          <!-- Niche — 18 options grouped -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#a855f7"><use href="#i-target"/></svg> Niche / Industry</div>
+            <select id="f-niche" class="fld" onchange="buildPrompt()">
+              <option value="">— Select your niche —</option>
+              <optgroup label="── Lifestyle &amp; Culture">
+                <option value="Lifestyle &amp; Daily Vlog">🎥  Lifestyle &amp; Daily Vlog</option>
+                <option value="Fashion &amp; Style">👗  Fashion &amp; Style</option>
+                <option value="Travel &amp; Adventure">✈️  Travel &amp; Adventure</option>
+                <option value="Food &amp; Culinary">🍜  Food &amp; Culinary</option>
+                <option value="Home &amp; Interior Design">🏠  Home &amp; Interior Design</option>
+              </optgroup>
+              <optgroup label="── Health &amp; Wellness">
+                <option value="Beauty &amp; Skincare">💄  Beauty &amp; Skincare</option>
+                <option value="Fitness &amp; Gym">🏋️  Fitness &amp; Gym</option>
+                <option value="Mental Health &amp; Mindfulness">🧠  Mental Health &amp; Mindfulness</option>
+                <option value="Nutrition &amp; Diet">🥗  Nutrition &amp; Diet</option>
+              </optgroup>
+              <optgroup label="── Knowledge &amp; Finance">
+                <option value="Finance &amp; Investing">💰  Finance &amp; Investing</option>
+                <option value="Business &amp; Entrepreneurship">💼  Business &amp; Entrepreneurship</option>
+                <option value="Education &amp; Tutorials">📚  Education &amp; Tutorials</option>
+                <option value="Tech &amp; Gadgets">📱  Tech &amp; Gadgets</option>
+              </optgroup>
+              <optgroup label="── Entertainment &amp; Creator">
+                <option value="Entertainment &amp; Comedy">😂  Entertainment &amp; Comedy</option>
+                <option value="Gaming">🎮  Gaming</option>
+                <option value="Music &amp; Arts">🎵  Music &amp; Arts</option>
+                <option value="True Crime &amp; Storytelling">🔍  True Crime &amp; Storytelling</option>
+              </optgroup>
+              <optgroup label="── Spirituality &amp; Hobby">
+                <option value="Spirituality &amp; Astrology">🔮  Spirituality &amp; Astrology</option>
+                <option value="Parenting &amp; Family">👶  Parenting &amp; Family</option>
+                <option value="Relationship &amp; Dating">💕  Relationship &amp; Dating</option>
+                <option value="Pets &amp; Animals">🐾  Pets &amp; Animals</option>
+              </optgroup>
+              <optgroup label="── Commerce &amp; Brand">
+                <option value="E-commerce &amp; Product Review">🛍️  E-commerce &amp; Product Review</option>
+                <option value="Personal Branding">⭐  Personal Branding</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Audience — Demographics -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#ec4899"><use href="#i-users"/></svg> Target Audience Persona <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">multi-select</span></div>
+            <div class="chip-group-label">📊 Demographics</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+              <span class="chip" data-g="audience" data-v="Gen Z (13–24)"          onclick="toggleChip(this,'audience','on-i')">Gen Z (13–24)</span>
+              <span class="chip" data-g="audience" data-v="Millennial (25–38)"     onclick="toggleChip(this,'audience','on-i')">Millennial (25–38)</span>
+              <span class="chip" data-g="audience" data-v="Gen X (39–54)"          onclick="toggleChip(this,'audience','on-i')">Gen X (39–54)</span>
+              <span class="chip" data-g="audience" data-v="Pelajar / Mahasiswa"    onclick="toggleChip(this,'audience','on-i')">Pelajar / Mahasiswa</span>
+              <span class="chip" data-g="audience" data-v="Orang Tua / Parents"    onclick="toggleChip(this,'audience','on-i')">Orang Tua / Parents</span>
+              <span class="chip" data-g="audience" data-v="Profesional Karir"      onclick="toggleChip(this,'audience','on-i')">Profesional Karir</span>
+              <span class="chip" data-g="audience" data-v="Ibu Rumah Tangga"       onclick="toggleChip(this,'audience','on-i')">Ibu Rumah Tangga</span>
+            </div>
+            <div class="chip-group-label">🧠 Psychographics / Motivasi</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="audience" data-v="Impulse Buyer"              onclick="toggleChip(this,'audience','on-i')">Impulse Buyer</span>
+              <span class="chip" data-g="audience" data-v="Research Before Buy"        onclick="toggleChip(this,'audience','on-i')">Research Before Buy</span>
+              <span class="chip" data-g="audience" data-v="Pencari Inspirasi"          onclick="toggleChip(this,'audience','on-i')">Pencari Inspirasi</span>
+              <span class="chip" data-g="audience" data-v="Aspirasional / Status-Driven" onclick="toggleChip(this,'audience','on-i')">Aspirasional / Status-Driven</span>
+              <span class="chip" data-g="audience" data-v="Value-Conscious Buyer"      onclick="toggleChip(this,'audience','on-i')">Value-Conscious Buyer</span>
+              <span class="chip" data-g="audience" data-v="Pencinta Hiburan"           onclick="toggleChip(this,'audience','on-i')">Pencinta Hiburan</span>
+              <span class="chip" data-g="audience" data-v="Hardcore Fan / Enthusiast"  onclick="toggleChip(this,'audience','on-i')">Hardcore Fan / Enthusiast</span>
+              <span class="chip" data-g="audience" data-v="DIY Problem Solver"         onclick="toggleChip(this,'audience','on-i')">DIY Problem Solver</span>
+            </div>
+            <input type="hidden" id="f-audience"/>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Tone — now multi-select -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-mic"/></svg> Tone of Voice <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">multi-select</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="tone" data-v="Cynical &amp; Witty"              onclick="toggleChip(this,'tone','on-p')">Cynical &amp; Witty</span>
+              <span class="chip" data-g="tone" data-v="High-Energy UGC"                  onclick="toggleChip(this,'tone','on-p')">High-Energy UGC</span>
+              <span class="chip" data-g="tone" data-v="Educational &amp; Authoritative"  onclick="toggleChip(this,'tone','on-p')">Educational &amp; Authoritative</span>
+              <span class="chip" data-g="tone" data-v="Aesthetic &amp; Calm"             onclick="toggleChip(this,'tone','on-p')">Aesthetic &amp; Calm</span>
+              <span class="chip" data-g="tone" data-v="Sarcastic &amp; Entertaining"     onclick="toggleChip(this,'tone','on-p')">Sarcastic &amp; Entertaining</span>
+              <span class="chip" data-g="tone" data-v="Warm &amp; Relatable"             onclick="toggleChip(this,'tone','on-p')">Warm &amp; Relatable</span>
+              <span class="chip" data-g="tone" data-v="Bold &amp; Contrarian"            onclick="toggleChip(this,'tone','on-p')">Bold &amp; Contrarian</span>
+              <span class="chip" data-g="tone" data-v="Luxury &amp; Aspirational"        onclick="toggleChip(this,'tone','on-p')">Luxury &amp; Aspirational</span>
+            </div>
+            <input type="hidden" id="f-tone"/>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Content Pillars -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#10b981"><use href="#i-grid"/></svg> Content Pillars <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">multi-select</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="pillars" data-v="Awareness / Viral"        onclick="toggleChip(this,'pillars','on-e')">Awareness / Viral</span>
+              <span class="chip" data-g="pillars" data-v="Authority / Educational"  onclick="toggleChip(this,'pillars','on-e')">Authority / Educational</span>
+              <span class="chip" data-g="pillars" data-v="Conversion / Hard Sell"   onclick="toggleChip(this,'pillars','on-e')">Conversion / Hard Sell</span>
+              <span class="chip" data-g="pillars" data-v="Community / Relatable"    onclick="toggleChip(this,'pillars','on-e')">Community / Relatable</span>
+              <span class="chip" data-g="pillars" data-v="Behind the Scenes"        onclick="toggleChip(this,'pillars','on-e')">Behind the Scenes</span>
+              <span class="chip" data-g="pillars" data-v="User Generated Content"   onclick="toggleChip(this,'pillars','on-e')">User Generated Content</span>
+            </div>
+            <input type="hidden" id="f-pillars"/>
+          </div>
+
+          <!-- Platforms -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#818cf8"><use href="#i-phone"/></svg> Primary Platform(s) <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">multi-select</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="platforms" data-v="TikTok"            onclick="toggleChip(this,'platforms','on-sky')">TikTok</span>
+              <span class="chip" data-g="platforms" data-v="Instagram Reels"   onclick="toggleChip(this,'platforms','on-sky')">Instagram Reels</span>
+              <span class="chip" data-g="platforms" data-v="YouTube Shorts"    onclick="toggleChip(this,'platforms','on-sky')">YouTube Shorts</span>
+              <span class="chip" data-g="platforms" data-v="Instagram Feed"    onclick="toggleChip(this,'platforms','on-sky')">Instagram Feed</span>
+              <span class="chip" data-g="platforms" data-v="LinkedIn"          onclick="toggleChip(this,'platforms','on-sky')">LinkedIn</span>
+              <span class="chip" data-g="platforms" data-v="X / Twitter"       onclick="toggleChip(this,'platforms','on-sky')">X / Twitter</span>
+              <span class="chip" data-g="platforms" data-v="Pinterest"         onclick="toggleChip(this,'platforms','on-sky')">Pinterest</span>
+            </div>
+            <input type="hidden" id="f-platforms"/>
+          </div>
+
+          <hr class="form-divider"/>
+
+          <!-- Content Goal -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#f59e0b"><use href="#i-flag"/></svg> Content Goal</div>
+            <select id="f-goal" class="fld" onchange="buildPrompt()">
+              <option value="">— What is the primary goal? —</option>
+              <option value="Grow Following &amp; Reach">📈  Grow Following &amp; Reach</option>
+              <option value="Drive Sales &amp; Conversions">💳  Drive Sales &amp; Conversions</option>
+              <option value="Build Brand Authority">🏆  Build Brand Authority</option>
+              <option value="Launch a New Product / Service">🚀  Launch a New Product / Service</option>
+              <option value="Monetize via Brand Deals">🤝  Monetize via Brand Deals</option>
+              <option value="Build Community &amp; Loyalty">❤️  Build Community &amp; Loyalty</option>
+              <option value="Drive Traffic to Website / Link">🔗  Drive Traffic to Website / Link</option>
+            </select>
+          </div>
+
+          <!-- Posting Frequency -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#a855f7"><use href="#i-clock"/></svg> Posting Frequency</div>
+            <select id="f-freq" class="fld" onchange="buildPrompt()">
+              <option value="">— How often do you post? —</option>
+              <option value="1–2x per week">🟢  1–2x per week (Quality focus)</option>
+              <option value="3–4x per week">🟡  3–4x per week (Balanced)</option>
+              <option value="Daily (1x/day)">🔴  Daily — 1x/day (Growth mode)</option>
+              <option value="Multiple times/day">⚡  Multiple times/day (Aggressive)</option>
+              <option value="Inconsistent / Testing">🔄  Inconsistent / Still testing</option>
+            </select>
+          </div>
+
+          <!-- Buttons -->
+          <div style="display:flex;gap:8px;padding-top:4px;padding-bottom:32px">
+            <button id="save-btn" onclick="saveBrand()" class="do-glow-target" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(99,102,241,.18);border:1px solid rgba(99,102,241,.35);color:#a5b4fc;cursor:pointer;transition:all .15s">
+              <svg width="15" height="15"><use href="#i-save"/></svg> Save Brand Matrix
+            </button>
+            <button onclick="clearBrand()" style="padding:11px 14px;border-radius:10px;border:1px solid #1e293b;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='#7f1d1d';this.style.color='#f87171'" onmouseout="this.style.borderColor='#1e293b';this.style.color='#64748b'">
+              <svg width="15" height="15"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+          <div id="save-toast" class="hidden" style="display:none;align-items:center;gap:6px;font-size:11.5px;font-weight:500;padding-bottom:16px"></div>
+
+        </div><!-- /pane-l -->
+
+        <!-- ── OUTPUT PANE ── -->
+        <div class="pane-r" style="padding:20px;gap:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase">
+                <svg width="12" height="12" style="color:#818cf8"><use href="#i-term"/></svg> Generated Prompt
+              </div>
+              <div style="font-size:11px;color:#334155;margin-top:2px">Updates live as you fill the form.</div>
+            </div>
+            <button id="copy-btn" onclick="copyPrompt()" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid #1e293b;font-size:11.5px;font-weight:500;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="if(!this.classList.contains('copy-ok')){this.style.borderColor='#6366f1';this.style.color='#a5b4fc'}" onmouseout="if(!this.classList.contains('copy-ok')){this.style.borderColor='#1e293b';this.style.color='#64748b'}">
+              <svg width="13" height="13"><use href="#i-copy"/></svg><span id="copy-lbl">Copy</span>
+            </button>
+          </div>
+          <!-- Code block -->
+          <div style="flex:1;min-height:0;border-radius:12px;border:1px solid #0f172a;overflow:hidden;display:flex;flex-direction:column;background:#010b16">
+            <div style="height:34px;flex-shrink:0;background:#020d1e;border-bottom:1px solid #0f172a;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+              <div style="display:flex;gap:6px">
+                <span style="width:10px;height:10px;border-radius:50%;background:#3f1f1f;display:inline-block"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#3f3520;display:inline-block"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#1a3020;display:inline-block"></span>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">brand-matrix.prompt</span>
+              <span id="char-cnt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">0 chars</span>
+            </div>
+            <div id="out-box" class="sc out-pre" style="flex:1;overflow-y:auto;padding:16px"><span style="color:#1e293b;font-style:italic">// Complete the Brand Matrix to generate your context prompt…</span></div>
+          </div>
+          <!-- How to Use -->
+          <div style="margin-top:12px;flex-shrink:0;border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:12px 14px;background:rgba(99,102,241,.06)">
+            <div style="font-size:10px;font-weight:700;color:#818cf8;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px">✦ How to Use This Prompt</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#6366f1;flex-shrink:0;margin-top:1px">1</span><span style="font-size:11px;color:#64748b;line-height:1.5">Klik <strong style="color:#a5b4fc">Copy</strong> di atas → buka ChatGPT, Claude, atau Gemini → paste sebagai pesan pertama di chat baru.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#6366f1;flex-shrink:0;margin-top:1px">2</span><span style="font-size:11px;color:#64748b;line-height:1.5">Punya Brand Guideline PDF? <strong style="color:#a5b4fc">Attach langsung ke chat</strong> sebelum mulai — LLM akan baca otomatis.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#6366f1;flex-shrink:0;margin-top:1px">3</span><span style="font-size:11px;color:#64748b;line-height:1.5">Balik ke PROMPT.HUB → buka tab lain (Trend / Script / Calendar / Audit) → copy prompt dari sana → <strong style="color:#a5b4fc">paste ke chat yang sama</strong> (jangan buka chat baru!).</span></div>
+            </div>
+          </div>
+        </div><!-- /pane-r -->
+
+      </div><!-- /brand-split -->
+    </div><!-- /panel-brand -->
+
+    <!-- ══════════════════════════════════
+         TAB 2: VIRAL TREND JACKING
+    ══════════════════════════════════ -->
+    <div id="panel-trend" class="tab-panel" style="height:100%">
+      <div id="trend-split" class="split mob-form">
+        <div class="pane-l sc" style="padding:20px;flex-direction:column;gap:18px">
+
+          <div style="padding:10px 14px;border-radius:8px;background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.2)">
+            <p style="font-size:11px;color:#a78bfa;line-height:1.6"><span style="font-weight:700">⚡ Requires Brand Matrix.</span> Save Tab 1 first — brand context auto-included di prompt ini.</p>
+          </div>
+
+          <!-- Get Trend Ideas box -->
+          <div style="border:1px solid rgba(168,85,247,.25);border-radius:10px;padding:12px 14px;background:rgba(168,85,247,.06)">
+            <div style="font-size:10px;font-weight:700;color:#a855f7;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">🔍 Tidak Tahu Trend Apa yang Sedang Viral?</div>
+            <p style="font-size:11px;color:#64748b;line-height:1.55;margin-bottom:10px">Klik tombol di bawah untuk generate mini-prompt. Copy → paste ke ChatGPT/Claude → dapat 10 ide trend relevan untuk niche kamu minggu ini.</p>
+            <button onclick="getTrendIdeas()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 0;border-radius:8px;font-size:12px;font-weight:600;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.35);color:#c4b5fd;cursor:pointer;transition:all .15s">
+              <svg width="13" height="13"><use href="#i-trend"/></svg> Get Trend Ideas for My Niche
+            </button>
+            <div id="trend-ideas-out" style="display:none;margin-top:10px;background:#010b16;border:1px solid #1e293b;border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:.65rem;line-height:1.7;color:#94a3b8;white-space:pre-wrap;word-break:break-word;max-height:140px;overflow-y:auto"></div>
+            <button id="trend-ideas-copy" onclick="copyTrendIdeas()" style="display:none;margin-top:8px;width:100%;padding:6px;border-radius:7px;font-size:11px;font-weight:600;border:1px solid #1e293b;color:#64748b;cursor:pointer;transition:all .15s">
+              <span id="tic-lbl">Copy mini-prompt</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#a855f7"><use href="#i-trend"/></svg> Trend Name / Description</div>
+            <div style="font-size:11px;color:#475569;margin-bottom:6px;line-height:1.5">Isi nama atau deskripsi singkat trend. Contoh: <em style="color:#64748b">"quiet luxury", "nobody talks about this", "roman empire"</em>. Dapatkan dari TikTok Explore, IG Reels, atau hasil Get Trend Ideas di atas.</div>
+            <input id="t-trend" type="text" placeholder="e.g. 'girl dinner', 'roman empire', 'de-influencing'…" class="fld" oninput="buildTrendPrompt()"/>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-phone"/></svg> Platform for this Trend</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="tplat" data-v="TikTok"          onclick="toggleChip(this,'tplat','on-sky')">TikTok</span>
+              <span class="chip" data-g="tplat" data-v="Instagram Reels" onclick="toggleChip(this,'tplat','on-sky')">Instagram Reels</span>
+              <span class="chip" data-g="tplat" data-v="YouTube Shorts"  onclick="toggleChip(this,'tplat','on-sky')">YouTube Shorts</span>
+              <span class="chip" data-g="tplat" data-v="LinkedIn"        onclick="toggleChip(this,'tplat','on-sky')">LinkedIn</span>
+              <span class="chip" data-g="tplat" data-v="X / Twitter"     onclick="toggleChip(this,'tplat','on-sky')">X / Twitter</span>
+            </div>
+            <input type="hidden" id="f-tplat"/>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#f59e0b"><use href="#i-clock"/></svg> Trend Stage</div>
+            <div style="font-size:11px;color:#475569;margin-bottom:6px;line-height:1.5">Seberapa lama trend ini sudah berjalan? Pilih jujur — strategy berubah drastis berdasarkan stage.</div>
+            <select id="t-stage" class="fld" onchange="buildTrendPrompt()">
+              <option value="">— Where is this trend right now? —</option>
+              <option value="Breaking (0–6 hours)">🔥 Breaking — 0 to 6 hours old (First-mover advantage)</option>
+              <option value="Rising (6–24 hours)">📈 Rising — 6 to 24 hours (High velocity window)</option>
+              <option value="Peak (1–3 days)">⚡ Peak — 1 to 3 days (Maximum reach potential)</option>
+              <option value="Declining (3–7 days)">📉 Declining — 3 to 7 days (Authority angle only)</option>
+              <option value="Evergreen / Recurring">♻️ Evergreen / Recurring (Niche cultural touchstone)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#ec4899"><use href="#i-film"/></svg> Format Intent</div>
+            <div style="font-size:11px;color:#475569;margin-bottom:6px;line-height:1.5">Pilih cara kamu masuk ke trend ini. <em style="color:#64748b">Reactive</em> = langsung ikut. <em style="color:#64748b">Authority</em> = kasih edukasi. <em style="color:#64748b">Brand Fit</em> = sisipkan produkmu.</div>
+            <select id="t-intent" class="fld" onchange="buildTrendPrompt()">
+              <option value="">— How do you want to ride this trend? —</option>
+              <option value="Reactive / Direct Participation">🎯 Reactive — Direct participation in the trend format</option>
+              <option value="Authority Angle / Educational Twist">🎓 Authority Angle — Educational or expert twist on the trend</option>
+              <option value="Humor Pivot / Sarcastic Spin">😂 Humor Pivot — Comedy or sarcastic spin on the trend</option>
+              <option value="Brand Fit / Product Integration">🛍️ Brand Fit — Weave your product/niche into the trend</option>
+              <option value="Contrarian / Debunk">🔥 Contrarian — Push back against the trend for controversy</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#10b981"><use href="#i-bookmark"/></svg> Additional Context <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">optional</span></div>
+            <textarea id="t-context" rows="3" placeholder="e.g. Our product is a matcha latte blend. The trend is people showing their 'girl dinner'. We want to show our matcha as the perfect girl dinner drink." class="fld" style="resize:vertical;line-height:1.5" oninput="buildTrendPrompt()"></textarea>
+          </div>
+
+          <div style="padding-bottom:32px">
+            <button onclick="buildTrendPrompt()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.35);color:#c4b5fd;cursor:pointer;transition:all .15s">
+              <svg width="15" height="15"><use href="#i-trend"/></svg> Generate Trend Prompt
+            </button>
+          </div>
+        </div>
+
+        <div class="pane-r" style="padding:20px;gap:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase"><svg width="12" height="12" style="color:#a855f7"><use href="#i-term"/></svg> Trend Jacking Prompt</div>
+              <div style="font-size:11px;color:#334155;margin-top:2px">Includes brand context + platform algorithm signals.</div>
+            </div>
+            <button id="tcopy-btn" onclick="copyById('trend-out','tcopy-btn','tcopy-lbl')" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid #1e293b;font-size:11.5px;font-weight:500;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="if(!this.classList.contains('copy-ok')){this.style.borderColor='#a855f7';this.style.color='#c4b5fd'}" onmouseout="if(!this.classList.contains('copy-ok')){this.style.borderColor='#1e293b';this.style.color='#64748b'}">
+              <svg width="13" height="13"><use href="#i-copy"/></svg><span id="tcopy-lbl">Copy</span>
+            </button>
+          </div>
+          <div style="flex:1;min-height:0;border-radius:12px;border:1px solid #0f172a;overflow:hidden;display:flex;flex-direction:column;background:#010b16">
+            <div style="height:34px;flex-shrink:0;background:#020d1e;border-bottom:1px solid #0f172a;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+              <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#3f1f1f;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#3f2520;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#1a1a30;display:inline-block"></span></div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">trend-jacking.prompt</span>
+              <span id="tcnt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">0 chars</span>
+            </div>
+            <div id="trend-out" class="sc out-pre" style="flex:1;overflow-y:auto;padding:16px"><span style="color:#1e293b;font-style:italic">// Fill the form and click Generate to build your trend prompt…</span></div>
+          </div>
+          <div style="margin-top:12px;flex-shrink:0;border:1px solid rgba(168,85,247,.2);border-radius:10px;padding:12px 14px;background:rgba(168,85,247,.05)">
+            <div style="font-size:10px;font-weight:700;color:#a855f7;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px">✦ Next Steps</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#a855f7;flex-shrink:0;margin-top:1px">1</span><span style="font-size:11px;color:#64748b;line-height:1.5">Klik <strong style="color:#c4b5fd">Copy</strong> → buka <strong style="color:#c4b5fd">chat yang sama</strong> tempat kamu paste Brand Matrix (Tab 1).</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#a855f7;flex-shrink:0;margin-top:1px">2</span><span style="font-size:11px;color:#64748b;line-height:1.5">Paste prompt ini → LLM akan generate 3 hook, angle brief, dan caption siap pakai.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#a855f7;flex-shrink:0;margin-top:1px">3</span><span style="font-size:11px;color:#64748b;line-height:1.5">Dari hasil LLM, pilih hook terbaik → lanjut ke <strong style="color:#c4b5fd">Tab 3 Script Architect</strong> untuk buat full script.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         TAB 3: SCRIPT ARCHITECT
+    ══════════════════════════════════ -->
+    <div id="panel-script" class="tab-panel" style="height:100%">
+      <div id="script-split" class="split mob-form">
+        <div class="pane-l sc" style="padding:20px;flex-direction:column;gap:18px">
+
+          <div style="padding:10px 14px;border-radius:8px;background:rgba(236,72,153,.06);border:1px solid rgba(236,72,153,.2)">
+            <p style="font-size:11px;color:#f9a8d4;line-height:1.6"><span style="font-weight:700">🎬 Script engine.</span> Generates a structured Hook → Body → CTA script table with retention timing baked in.</p>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#ec4899"><use href="#i-bookmark"/></svg> Content Topic / Video Idea</div>
+            <input id="s-topic" type="text" placeholder="e.g. 3 signs your skincare routine is wrong" class="fld" oninput="buildScriptPrompt()"/>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#f59e0b"><use href="#i-target"/></svg> Hook Formula</div>
+            <select id="s-hook" class="fld" onchange="buildScriptPrompt()">
+              <option value="">— Choose your opening hook type —</option>
+              <option value="Curiosity Gap">🕳️ Curiosity Gap — "Nobody talks about the real reason…"</option>
+              <option value="Pattern Interrupt">⚡ Pattern Interrupt — Start mid-action, no context, visual shock</option>
+              <option value="Contrarian / Bold Claim">🔥 Contrarian — "Stop doing X. Here's why it's killing your results."</option>
+              <option value="Relatability Mirror (POV)">🪞 Relatability Mirror — "POV: You've been doing X wrong for years"</option>
+              <option value="Problem / Solution Promise">🎯 Problem/Solution Promise — "If you struggle with X, watch this."</option>
+              <option value="Numeric Specificity">🔢 Numeric Specificity — "[X] things / [Y] results in [Z] days"</option>
+              <option value="In-Media-Res (Mid-Action)">🎬 In-Media-Res — Jump straight into the payoff, explain after</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#a855f7"><use href="#i-film"/></svg> Visual Style</div>
+            <select id="s-style" class="fld" onchange="buildScriptPrompt()">
+              <option value="">— Choose visual production style —</option>
+              <option value="UGC Raw / Authentic">📱 UGC Raw — Handheld, lo-fi, no polish. Maximum authenticity.</option>
+              <option value="Talking Head / Direct to Camera">🎙️ Talking Head — Direct to camera, clean background, high trust.</option>
+              <option value="B-Roll Heavy / Cinematic">🎥 B-Roll Heavy — Voiceover + cinematic visuals, minimal face time.</option>
+              <option value="Text-on-Screen / Faceless">📝 Text-on-Screen — Faceless, captions-driven, works without audio.</option>
+              <option value="Screen Recording / Tutorial">💻 Screen Recording — Tutorial or demo walkthrough format.</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-clock"/></svg> Target Video Length</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="svlen" data-v="15s" onclick="toggleChip(this,'svlen','on-sky',true)">15s</span>
+              <span class="chip" data-g="svlen" data-v="30s" onclick="toggleChip(this,'svlen','on-sky',true)">30s</span>
+              <span class="chip" data-g="svlen" data-v="60s" onclick="toggleChip(this,'svlen','on-sky',true)">60s</span>
+              <span class="chip" data-g="svlen" data-v="90s" onclick="toggleChip(this,'svlen','on-sky',true)">90s</span>
+              <span class="chip" data-g="svlen" data-v="3–5 min" onclick="toggleChip(this,'svlen','on-sky',true)">3–5 min</span>
+            </div>
+            <input type="hidden" id="f-svlen"/>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#10b981"><use href="#i-grid"/></svg> CTA Goal</div>
+            <select id="s-cta" class="fld" onchange="buildScriptPrompt()">
+              <option value="">— What action should viewers take? —</option>
+              <option value="Follow / Subscribe">➕ Follow / Subscribe for more</option>
+              <option value="Save this video">🔖 Save this video (resource content)</option>
+              <option value="Comment their answer">💬 Comment their answer / opinion</option>
+              <option value="DM for more info">📩 DM for more info / link</option>
+              <option value="Click link in bio">🔗 Click link in bio</option>
+              <option value="Share / Send to a friend">📤 Share / Send to a friend</option>
+              <option value="Buy / Shop now">💳 Buy / Shop now</option>
+            </select>
+          </div>
+
+          <div style="padding-bottom:32px">
+            <button onclick="buildScriptPrompt()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.35);color:#f9a8d4;cursor:pointer;transition:all .15s">
+              <svg width="15" height="15"><use href="#i-film"/></svg> Generate Script Prompt
+            </button>
+          </div>
+        </div>
+
+        <div class="pane-r" style="padding:20px;gap:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase"><svg width="12" height="12" style="color:#ec4899"><use href="#i-term"/></svg> Script Architect Prompt</div>
+              <div style="font-size:11px;color:#334155;margin-top:2px">Paste into LLM → get a full timed script table.</div>
+            </div>
+            <button id="scopy-btn" onclick="copyById('script-out','scopy-btn','scopy-lbl')" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid #1e293b;font-size:11.5px;font-weight:500;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="if(!this.classList.contains('copy-ok')){this.style.borderColor='#ec4899';this.style.color='#f9a8d4'}" onmouseout="if(!this.classList.contains('copy-ok')){this.style.borderColor='#1e293b';this.style.color='#64748b'}">
+              <svg width="13" height="13"><use href="#i-copy"/></svg><span id="scopy-lbl">Copy</span>
+            </button>
+          </div>
+          <div style="flex:1;min-height:0;border-radius:12px;border:1px solid #0f172a;overflow:hidden;display:flex;flex-direction:column;background:#010b16">
+            <div style="height:34px;flex-shrink:0;background:#020d1e;border-bottom:1px solid #0f172a;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+              <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#3f1f1f;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#3f2520;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#1a1a30;display:inline-block"></span></div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">script-architect.prompt</span>
+              <span id="scnt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">0 chars</span>
+            </div>
+            <div id="script-out" class="sc out-pre" style="flex:1;overflow-y:auto;padding:16px"><span style="color:#1e293b;font-style:italic">// Fill the form to generate your script prompt…</span></div>
+          </div>
+          <div style="margin-top:12px;flex-shrink:0;border:1px solid rgba(236,72,153,.2);border-radius:10px;padding:12px 14px;background:rgba(236,72,153,.05)">
+            <div style="font-size:10px;font-weight:700;color:#ec4899;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px">✦ Next Steps</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#ec4899;flex-shrink:0;margin-top:1px">1</span><span style="font-size:11px;color:#64748b;line-height:1.5">Klik <strong style="color:#f9a8d4">Copy</strong> → paste ke <strong style="color:#f9a8d4">chat yang sama</strong> tempat Brand Matrix disimpan di LLM.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#ec4899;flex-shrink:0;margin-top:1px">2</span><span style="font-size:11px;color:#64748b;line-height:1.5">LLM akan generate tabel script: Timestamp | Visual | Dialog | On-Screen Text | Retention Note.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#ec4899;flex-shrink:0;margin-top:1px">3</span><span style="font-size:11px;color:#64748b;line-height:1.5">Script selesai? Lanjut ke <strong style="color:#f9a8d4">Tab 4 Content Calendar</strong> untuk jadwalkan konten ini.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         TAB 4: CONTENT CALENDAR
+    ══════════════════════════════════ -->
+    <div id="panel-calendar" class="tab-panel" style="height:100%">
+      <div id="cal-split" class="split mob-form">
+        <div class="pane-l sc" style="padding:20px;flex-direction:column;gap:18px">
+
+          <div style="padding:10px 14px;border-radius:8px;background:rgba(14,165,233,.06);border:1px solid rgba(14,165,233,.2)">
+            <p style="font-size:11px;color:#7dd3fc;line-height:1.6"><span style="font-weight:700">📅 Calendar engine.</span> Generates a structured posting schedule with pillar ratios balanced to the 60/25/10/5 rule from your Brand Matrix.</p>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-cal"/></svg> Planning Period</div>
+            <select id="c-period" class="fld" onchange="buildCalPrompt()">
+              <option value="">— How far ahead to plan? —</option>
+              <option value="1 week">📅 1 Week (7 days)</option>
+              <option value="2 weeks">📅 2 Weeks (14 days)</option>
+              <option value="1 month">📅 1 Month (30 days)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#a855f7"><use href="#i-clock"/></svg> Posts Per Week</div>
+            <select id="c-postsperweek" class="fld" onchange="buildCalPrompt()">
+              <option value="">— How many posts per week? —</option>
+              <option value="1–2 posts/week">1–2 posts per week</option>
+              <option value="3–4 posts/week">3–4 posts per week</option>
+              <option value="5–7 posts/week">5–7 posts per week (daily)</option>
+              <option value="8–14 posts/week">8–14 posts per week (multiple daily)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#10b981"><use href="#i-grid"/></svg> Content Format Mix <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">multi-select</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="chip" data-g="cfmt" data-v="Short-form Video (Reels/TikTok/Shorts)" onclick="toggleChip(this,'cfmt','on-e')">Short-form Video</span>
+              <span class="chip" data-g="cfmt" data-v="Long-form Video (YouTube)" onclick="toggleChip(this,'cfmt','on-e')">Long-form Video</span>
+              <span class="chip" data-g="cfmt" data-v="Carousel / Slide Post" onclick="toggleChip(this,'cfmt','on-e')">Carousel / Slides</span>
+              <span class="chip" data-g="cfmt" data-v="Static Image Post" onclick="toggleChip(this,'cfmt','on-e')">Static Image</span>
+              <span class="chip" data-g="cfmt" data-v="Stories (24h)" onclick="toggleChip(this,'cfmt','on-e')">Stories</span>
+              <span class="chip" data-g="cfmt" data-v="Text / Thread Post" onclick="toggleChip(this,'cfmt','on-e')">Text / Thread</span>
+              <span class="chip" data-g="cfmt" data-v="Live Stream" onclick="toggleChip(this,'cfmt','on-e')">Live Stream</span>
+            </div>
+            <input type="hidden" id="f-cfmt"/>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#f59e0b"><use href="#i-flag"/></svg> Campaign Focus <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">optional</span></div>
+            <input id="c-campaign" type="text" placeholder="e.g. Ramadan season, product launch, Q4 sale…" class="fld" oninput="buildCalPrompt()"/>
+          </div>
+
+          <div style="padding-bottom:32px">
+            <button onclick="buildCalPrompt()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.35);color:#7dd3fc;cursor:pointer;transition:all .15s">
+              <svg width="15" height="15"><use href="#i-cal"/></svg> Generate Calendar Prompt
+            </button>
+          </div>
+        </div>
+
+        <div class="pane-r" style="padding:20px;gap:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-term"/></svg> Content Calendar Prompt</div>
+              <div style="font-size:11px;color:#334155;margin-top:2px">LLM returns a weekly table with dates, pillars, formats.</div>
+            </div>
+            <button id="ccopy-btn" onclick="copyById('cal-out','ccopy-btn','ccopy-lbl')" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid #1e293b;font-size:11.5px;font-weight:500;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="if(!this.classList.contains('copy-ok')){this.style.borderColor='#0ea5e9';this.style.color='#7dd3fc'}" onmouseout="if(!this.classList.contains('copy-ok')){this.style.borderColor='#1e293b';this.style.color='#64748b'}">
+              <svg width="13" height="13"><use href="#i-copy"/></svg><span id="ccopy-lbl">Copy</span>
+            </button>
+          </div>
+          <div style="flex:1;min-height:0;border-radius:12px;border:1px solid #0f172a;overflow:hidden;display:flex;flex-direction:column;background:#010b16">
+            <div style="height:34px;flex-shrink:0;background:#020d1e;border-bottom:1px solid #0f172a;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+              <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#3f1f1f;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#3f3520;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#1a2030;display:inline-block"></span></div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">content-calendar.prompt</span>
+              <span id="ccnt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">0 chars</span>
+            </div>
+            <div id="cal-out" class="sc out-pre" style="flex:1;overflow-y:auto;padding:16px"><span style="color:#1e293b;font-style:italic">// Fill the form to generate your calendar prompt…</span></div>
+          </div>
+          <div style="margin-top:12px;flex-shrink:0;border:1px solid rgba(14,165,233,.2);border-radius:10px;padding:12px 14px;background:rgba(14,165,233,.05)">
+            <div style="font-size:10px;font-weight:700;color:#0ea5e9;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px">✦ Next Steps</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#0ea5e9;flex-shrink:0;margin-top:1px">1</span><span style="font-size:11px;color:#64748b;line-height:1.5">Klik <strong style="color:#7dd3fc">Copy</strong> → paste ke <strong style="color:#7dd3fc">chat yang sama</strong> di LLM (jangan buat chat baru).</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#0ea5e9;flex-shrink:0;margin-top:1px">2</span><span style="font-size:11px;color:#64748b;line-height:1.5">LLM akan generate tabel kalender: hari, pillar, format, topik, hook, platform, CTA, notes.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#0ea5e9;flex-shrink:0;margin-top:1px">3</span><span style="font-size:11px;color:#64748b;line-height:1.5">Setelah posting → ukur hasilnya di <strong style="color:#7dd3fc">Tab 5 Analytics & Audit</strong> untuk iterasi.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         TAB 5: ANALYTICS & AUDIT
+    ══════════════════════════════════ -->
+    <div id="panel-audit" class="tab-panel" style="height:100%">
+      <div id="audit-split" class="split mob-form">
+        <div class="pane-l sc" style="padding:20px;flex-direction:column;gap:18px">
+
+          <div style="padding:10px 14px;border-radius:8px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2)">
+            <p style="font-size:11px;color:#6ee7b7;line-height:1.6"><span style="font-weight:700">🔬 Diagnostic engine.</span> Enter your post's raw metrics below. The engine auto-detects the failure mode and generates a targeted remake prompt.</p>
+          </div>
+
+          <!-- How to get metrics guide -->
+          <div style="border:1px solid #1e293b;border-radius:10px;overflow:hidden">
+            <button onclick="toggleMetricsGuide()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;cursor:pointer;transition:background .15s" onmouseover="this.style.background='#162032'" onmouseout="this.style.background='#0f172a'">
+              <span style="font-size:11px;font-weight:600;color:#64748b;display:flex;align-items:center;gap:7px"><svg width="12" height="12" style="color:#10b981"><use href="#i-chart"/></svg> Cara dapat metrics dari platform?</span>
+              <span id="metrics-guide-arrow" style="font-size:10px;color:#475569;transition:transform .2s">▼</span>
+            </button>
+            <div id="metrics-guide-body" style="display:none;padding:12px 14px;background:#060f1e;border-top:1px solid #1e293b">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div><div style="font-size:10px;font-weight:700;color:#0ea5e9;margin-bottom:3px">TikTok</div><div style="font-size:11px;color:#475569;line-height:1.5">Creator Tools → Analytics → pilih video → tab <em>Overview</em> (Views, Likes, Comments, Shares) + tab <em>Retention</em> (Completion Rate).</div></div>
+                <div><div style="font-size:10px;font-weight:700;color:#ec4899;margin-bottom:3px">Instagram Reels / Feed</div><div style="font-size:11px;color:#475569;line-height:1.5">Buka post → ketuk <strong>View Insights</strong> (butuh akun Business/Creator). Lihat: Reach, Saves, Shares, Profile Visits, Follows.</div></div>
+                <div><div style="font-size:10px;font-weight:700;color:#f87171;margin-bottom:3px">YouTube Shorts</div><div style="font-size:11px;color:#475569;line-height:1.5">YouTube Studio → Analytics → pilih video → tab <em>Overview</em>. Completion Rate ada di tab <em>Engagement</em>.</div></div>
+                <div><div style="font-size:10px;font-weight:700;color:#60a5fa;margin-bottom:3px">LinkedIn</div><div style="font-size:11px;color:#475569;line-height:1.5">Klik <strong>View Analytics</strong> di bawah post. Lihat: Impressions (= Views), Clicks, Reactions, Comments, Reposts.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#10b981"><use href="#i-bookmark"/></svg> Post Description <span style="font-size:9px;color:#334155;text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px">optional</span></div>
+            <input id="a-post" type="text" placeholder="e.g. Skincare routine video, TikTok, posted 3 days ago" class="fld" oninput="buildAuditPrompt()"/>
+          </div>
+
+          <!-- Metrics grid -->
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#f59e0b"><use href="#i-chart"/></svg> Raw Performance Metrics</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Total Views</div>
+                <input id="a-views" type="number" placeholder="e.g. 1200" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Completion Rate %</div>
+                <input id="a-comp" type="number" placeholder="e.g. 35" min="0" max="100" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Saves</div>
+                <input id="a-saves" type="number" placeholder="e.g. 14" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Shares / DM Sends</div>
+                <input id="a-shares" type="number" placeholder="e.g. 8" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Comments</div>
+                <input id="a-comments" type="number" placeholder="e.g. 22" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">New Follows</div>
+                <input id="a-follows" type="number" placeholder="e.g. 5" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Likes</div>
+                <input id="a-likes" type="number" placeholder="e.g. 180" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#475569;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Profile Visits</div>
+                <input id="a-profile" type="number" placeholder="e.g. 30" class="fld" style="font-size:.8rem" oninput="buildAuditPrompt()"/>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-label"><svg width="12" height="12" style="color:#0ea5e9"><use href="#i-phone"/></svg> Platform Posted On</div>
+            <select id="a-platform" class="fld" onchange="buildAuditPrompt()">
+              <option value="">— Select platform —</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+              <option value="Instagram Feed">Instagram Feed</option>
+              <option value="LinkedIn">LinkedIn</option>
+            </select>
+          </div>
+
+          <!-- Auto-diagnosis display -->
+          <div id="diagnosis-box" style="display:none;padding:12px 14px;border-radius:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25)">
+            <div style="font-size:10px;font-weight:700;color:#fbbf24;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">⚠ Auto-Detected Failure Mode</div>
+            <div id="diagnosis-txt" style="font-size:12px;color:#fcd34d;line-height:1.6"></div>
+          </div>
+
+          <div style="padding-bottom:32px">
+            <button onclick="buildAuditPrompt()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;cursor:pointer;transition:all .15s">
+              <svg width="15" height="15"><use href="#i-chart"/></svg> Generate Audit Prompt
+            </button>
+          </div>
+        </div>
+
+        <div class="pane-r" style="padding:20px;gap:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.07em;text-transform:uppercase"><svg width="12" height="12" style="color:#10b981"><use href="#i-term"/></svg> Audit & Remake Prompt</div>
+              <div style="font-size:11px;color:#334155;margin-top:2px">Diagnosis + targeted remake/pivot instructions.</div>
+            </div>
+            <button id="acopy-btn" onclick="copyById('audit-out','acopy-btn','acopy-lbl')" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid #1e293b;font-size:11.5px;font-weight:500;color:#64748b;cursor:pointer;transition:all .15s" onmouseover="if(!this.classList.contains('copy-ok')){this.style.borderColor='#10b981';this.style.color='#6ee7b7'}" onmouseout="if(!this.classList.contains('copy-ok')){this.style.borderColor='#1e293b';this.style.color='#64748b'}">
+              <svg width="13" height="13"><use href="#i-copy"/></svg><span id="acopy-lbl">Copy</span>
+            </button>
+          </div>
+          <div style="flex:1;min-height:0;border-radius:12px;border:1px solid #0f172a;overflow:hidden;display:flex;flex-direction:column;background:#010b16">
+            <div style="height:34px;flex-shrink:0;background:#020d1e;border-bottom:1px solid #0f172a;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+              <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#3f1f1f;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#3f3520;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#1a3020;display:inline-block"></span></div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">analytics-audit.prompt</span>
+              <span id="acnt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1e293b">0 chars</span>
+            </div>
+            <div id="audit-out" class="sc out-pre" style="flex:1;overflow-y:auto;padding:16px"><span style="color:#1e293b;font-style:italic">// Enter your metrics to generate the diagnostic prompt…</span></div>
+          </div>
+          <div style="margin-top:12px;flex-shrink:0;border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 14px;background:rgba(16,185,129,.05)">
+            <div style="font-size:10px;font-weight:700;color:#10b981;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px">✦ Next Steps</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#10b981;flex-shrink:0;margin-top:1px">1</span><span style="font-size:11px;color:#64748b;line-height:1.5">Klik <strong style="color:#6ee7b7">Copy</strong> → paste ke <strong style="color:#6ee7b7">chat yang sama</strong> di LLM untuk dapat full diagnosis + remake brief.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#10b981;flex-shrink:0;margin-top:1px">2</span><span style="font-size:11px;color:#64748b;line-height:1.5">LLM akan berikan root cause, ranking failure, dan brief remake konten yang lebih baik.</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;color:#10b981;flex-shrink:0;margin-top:1px">3</span><span style="font-size:11px;color:#64748b;line-height:1.5">Ambil hook baru dari hasil LLM → balik ke <strong style="color:#6ee7b7">Tab 3 Script Architect</strong> untuk remake konten.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panels container -->
+</main><!-- /main-ws -->
+
+
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — Zero external dependencies
+     All wrapped in IIFE, null-guarded, safe
+═══════════════════════════════════════════ -->
+<script>
+(function(){
+'use strict';
+
+// ── Intelligence layer (hardcoded, no API) ────────────────────────────────────
+var REGION = {
+  'Indonesia / Southeast Asia':{
+    flag:'🇮🇩',
+    style:'High-relatability, localized cultural hooks, emotional storytelling, warm community-first framing. Conversational and personal. Avoid corporate detachment.',
+    algo:'Saves and shares are primary drivers. SEA audiences heavily save motivational and how-to content. High native comment culture. Use "POV:" structures and relatable humor.',
+    hooks:'Relatability Mirror (POV), Emotional Connection, Problem/Solution Promise'
+  },
+  'Australia / Oceania':{
+    flag:'🇦🇺',
+    style:'Direct value delivery, zero fluff. Dry humor welcomed. High-aesthetic pacing. Get to the point immediately — low tolerance for preamble or obvious selling.',
+    algo:'Watch time and completion rate dominate distribution. Authenticity is rewarded; pushy sales content is penalized. Lead with genuine value before any soft sell.',
+    hooks:'Contrarian/Bold Claim, Numeric Specificity, Pattern Interrupt'
+  },
+  'North America / US & Canada':{
+    flag:'🇺🇸',
+    style:'Fast-paced, high-energy, UGC-native patterns. Quick cuts, immediate payoff. Bold claims + social proof. Short punchy sentences. Urgency + optimism.',
+    algo:'DM shares + saves dominate IG Reels. 70% completion rate is the TikTok viral gate. Hook must land in under 3 seconds or scroll happens.',
+    hooks:'Curiosity Gap, Pattern Interrupt, In-Media-Res / Mid-Action'
+  },
+  'Global / Universal Audience':{
+    flag:'🌍',
+    style:'Clear, cross-cultural, universally accessible. No idioms or slang. Simple vocabulary. Visual-forward with text overlays (60%+ of viewers watch without sound).',
+    algo:'Optimize completion rate across all platforms. Text overlays boost accessibility. Numeric specificity transcends cultural barriers better than emotional hooks.',
+    hooks:'Curiosity Gap, Numeric Specificity, Problem/Solution Promise'
+  }
+};
+
+var PLATFORM = {
+  'TikTok':           {s1:'Completion Rate (40–50% algo weight, viral gate = 70%)',s2:'Saves & Shares outweigh Likes (2025+ update)',s3:'Comment depth > comment count',tip:'70–85% retention past 3s = target. Pattern interrupts every 3–5s. Add saves CTA at 80% mark.'},
+  'Instagram Reels':  {s1:'DM Shares = #1 signal in 2026 (beats saves + likes)',s2:'Watch Time (confirmed #1 by Mosseri)',s3:'Originality Score — no watermarks, no recycled clips',tip:'Make content DM-shareable. 60%+ retention past 3s. 7–30s optimal for discovery reach.'},
+  'YouTube Shorts':   {s1:'Completion Rate (20s/90% > 60s/70%)',s2:'Swipe-Away Rate — low swipe-away = strong hold',s3:'Loop/Replay Rate — strongest quality signal',tip:'CTR irrelevant (autoplay). 30–60s optimal. Loop architecture triggers distribution boosts.'},
+  'Instagram Feed':   {s1:'Saves per reach — strongest feed signal',s2:'Initial like velocity within first 30 min',s3:'Profile visits from post (conversion signal)',tip:'Carousels drive 3x more saves than single images. First slide = hook. Last slide = CTA.'},
+  'LinkedIn':         {s1:'Dwell time + hook in first 2 visible lines',s2:'Comment thread depth (algo rewards conversation)',s3:'Reposts by high-follower accounts',tip:'Bold professional insight in hook. Lead with value not context. 5%+ ER is normal on LinkedIn.'},
+  'X / Twitter':      {s1:'Retweets + quote tweets (amplification signal)',s2:'Bookmarks (save equivalent)',s3:'Replies and thread engagement',tip:'First tweet in thread is the hook — front-load the most compelling claim. Threads outperform single tweets.'},
+  'Pinterest':        {s1:'Close-ups (saves to boards)',s2:'Outbound click rate to website/link',s3:'Re-pins across niche boards',tip:'Vertical images (2:3 ratio). Use keyword-rich descriptions. Pinterest has 90-day content longevity vs 24h on TikTok.'}
+};
+
+var NICHE = {
+  'Lifestyle & Daily Vlog':'Day-in-the-life and routine content drives relatable engagement. Authenticity beats production value. Consistency in aesthetic and personality builds parasocial connection.',
+  'Fashion & Style':'Outfit reveals, style tips, and trend reactions dominate. "Dupe" content and styling challenges drive shares. Price transparency builds trust with value-conscious audiences.',
+  'Travel & Adventure':'Visual destination hooks stop the scroll. Quick-tip and "hidden gem" formats drive saves. Budget breakdowns and "real cost" content perform well across all demographics.',
+  'Food & Culinary':'Sensory visual hooks and ASMR audio amplify watch time. "Secret trick" and "3-ingredient" recipe formats drive massive saves. Regional specificity creates cultural resonance.',
+  'Home & Interior Design':'Transformation reveals (before/after) drive the highest shares. Budget decorating and "dupes" drive saves. Aesthetic cohesion signals authority in this niche.',
+  'Beauty & Skincare':'Ingredient education drives saves. Transformation visuals drive shares. "I tried X for 30 days" format is the proven save-driver. Authenticity in skin representation builds trust.',
+  'Fitness & Gym':'Aspiration + accountability = retention. Before/after, common mistake correction, and "nobody tells you this" hooks dominate. Specificity beats generic fitness advice.',
+  'Mental Health & Mindfulness':'Vulnerability and relatability are the primary hooks. Lived experience content outperforms clinical advice. Community-building CTAs perform better than follow CTAs.',
+  'Nutrition & Diet':'Myth-busting and contrarian takes on mainstream nutrition advice perform well. Practical meal-prep content drives saves. Always include food visuals for watch time.',
+  'Finance & Investing':'Authority is earned through specificity and real numbers. Contrarian takes on mainstream financial advice gain traction. Skepticism is the audience\'s default posture.',
+  'Business & Entrepreneurship':'Behind-the-scenes revenue reveals and failure stories outperform success-only content. "Nobody tells you this about business" structure drives saves and comments.',
+  'Education & Tutorials':'Value density drives saves. Structured "how to" with numbered steps outperforms loose advice. Visual demonstrations beat explanations. Series content drives follows.',
+  'Tech & Gadgets':'Spec-to-outcome translation (not features — results) drives saves. Demo > explain. "Before/after workflow" format performs strongly.',
+  'Entertainment & Comedy':'Pattern interrupts and absurdist humor drive shares. Relatability is the primary hook. Trend-jacking with a unique spin outperforms original trend creation.',
+  'Gaming':'Gameplay highlights with commentary drive watch time. Tutorial and exploit content drives saves. Personality-driven commentary builds loyal communities.',
+  'Music & Arts':'Short performance clips drive shares. Technique reveals and "how I made this" drives saves. Behind-the-scenes of creative process humanizes the brand.',
+  'True Crime & Storytelling':'Narrative hooks (start in media res) dominate. Cliffhanger structures maximize completion rate. Research credibility builds authority.',
+  'Spirituality & Astrology':'Daily/weekly content cadence drives return visits. Personal interpretation over generic readings builds authority. Relatability + mystery = viral combination.',
+  'Parenting & Family':'Relatable chaos content drives massive shares. Milestone and developmental tip content drives saves. Authenticity about challenges builds deep community trust.',
+  'Relationship & Dating':'Extremely high shareability (send-to-partner/friend mechanic). Contrarian takes on dating norms drive comments. Vulnerability hooks build loyal audiences.',
+  'Pets & Animals':'Visual cuteness drives shares. Training and behavior tips drive saves. "Day in the life of my pet" format has the highest emotional engagement.',
+  'E-commerce & Product Review':'Demo > describe. Comparison content drives saves. Price-to-value analysis builds trust. UGC testimonial format outperforms scripted reviews.',
+  'Personal Branding':'Behind-the-brand story drives follows. Expertise demonstration content drives saves. Consistent POV across all content builds niche authority.'
+};
+
+var PILLAR_RATIO = {
+  'Awareness / Viral':       '60% — relatable, trend-reactive, viral-format content',
+  'Authority / Educational': '25% — deep-value, how-to, research-backed, expert content',
+  'Conversion / Hard Sell':  '10% — direct offer, CTA-forward, testimonial-led content',
+  'Community / Relatable':   '5% — polls, Q&A, behind-the-scenes, UGC content',
+  'Behind the Scenes':       'Blend into Awareness (60%) or Community (5%) budget',
+  'User Generated Content':  'Amplify across all pillars — treat as social proof multiplier'
+};
+
+var GOAL_CONTEXT = {
+  'Grow Following & Reach':        'PRIORITIZE: Awareness/Viral content (70% of calendar). Use relatable hooks and trend-jacking. Every CTA should be "follow for more [X]".',
+  'Drive Sales & Conversions':     'PRIORITIZE: Conversion content with strong CTAs. Use social proof, before/after, and urgency. Awareness content should funnel to product demos.',
+  'Build Brand Authority':         'PRIORITIZE: Educational and Authority content. Long-form value delivery. Use data, case studies, and expert positioning.',
+  'Launch a New Product / Service':'PRIORITIZE: Teaser → reveal → demo → testimonial content arc. Use countdown and anticipation hooks. Behind-the-scenes builds launch excitement.',
+  'Monetize via Brand Deals':      'PRIORITIZE: Niche authority content that attracts brand partners. Maintain aesthetic consistency. Engagement rate matters more than follower count to brands.',
+  'Build Community & Loyalty':     'PRIORITIZE: Community and Relatable content. Use Q&A, polls, and UGC amplification. Conversation CTAs beat follow CTAs for community building.',
+  'Drive Traffic to Website / Link':'PRIORITIZE: Content with strong link-in-bio CTAs. Use "full tutorial/resource at link in bio" hooks. Pinterest and YouTube drive the highest link clicks.'
+};
+
+var FREQ_CONTEXT = {
+  '1–2x per week':      'Recommended strategy: High-production quality per post. Analyze each post deeply before next. Ideal for educational and authority content.',
+  '3–4x per week':      'Recommended strategy: Mix of planned content (2x) and reactive/trend content (1–2x). Sustainable growth pace for most creators.',
+  'Daily (1x/day)':     'Recommended strategy: Batch content in advance (shoot 7 videos in one session). Prioritize speed over perfection. Test hooks aggressively.',
+  'Multiple times/day': 'Recommended strategy: Use content repurposing across platforms. Do not post same content twice on one platform. Analyze drop-off rate closely.',
+  'Inconsistent / Testing': 'Recommended strategy: Commit to a minimum of 3x/week for 4 weeks before evaluating performance data. Inconsistency resets algorithm momentum.'
+};
+
+var TAB_META = {
+  brand:   ['Brand Matrix',             "Define your brand's global context — this powers every tab."],
+  trend:   ['Viral Trend Jacking',      'Inject platform signals + trend context to generate ideation prompts.'],
+  script:  ['Script Architect',         'Build hook-to-CTA scripts with retention timing architecture.'],
+  calendar:['Content Calendar Matrix',  'Plan your Awareness → Consideration → Conversion posting schedule.'],
+  audit:   ['Analytics & Audit',        'Enter raw performance metrics. The diagnostic engine finds the failure.']
+};
+
+var MOB_COLORS = {brand:'#6366f1',trend:'#a855f7',script:'#ec4899',calendar:'#0ea5e9',audit:'#10b981'};
+var MOB_NAV_IDS = {brand:'mob-brand',trend:'mob-trend',script:'mob-script',calendar:'mob-cal',audit:'mob-audit'};
+var LS_KEY = 'prompthub_v4';
+var CS = {audience:[],tone:[],pillars:[],platforms:[],tplat:[],svlen:[],cfmt:[]};
+
+// ── Tab router ────────────────────────────────────────────────────────────────
+window.switchTab = function(tab){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  Object.keys(MOB_NAV_IDS).forEach(function(k){
+    var el=document.getElementById(MOB_NAV_IDS[k]);
+    if(el){ el.style.color='#475569'; el.style.background='transparent'; }
+  });
+  var panel=document.getElementById('panel-'+tab);
+  if(panel) panel.classList.add('active');
+  var nb=document.getElementById('nav-'+tab);
+  if(nb) nb.classList.add('active');
+  var mb=document.getElementById(MOB_NAV_IDS[tab]);
+  var col=MOB_COLORS[tab]||'#6366f1';
+  if(mb){ mb.style.color=col; mb.style.background='rgba(99,102,241,.08)'; }
+  var meta=TAB_META[tab]||['',''];
+  var pt=document.getElementById('pg-title');
+  var ps=document.getElementById('pg-sub');
+  if(pt) pt.textContent=meta[0];
+  if(ps) ps.textContent=meta[1];
+  mobToggle('form');
+};
+
+// ── Mobile toggle ─────────────────────────────────────────────────────────────
+window.mobToggle = function(view){
+  var active=document.querySelector('.tab-panel.active .split');
+  if(!active) return;
+  active.classList.remove('mob-form','mob-out');
+  active.classList.add(view==='form'?'mob-form':'mob-out');
+  var fb=document.getElementById('mob-form-btn');
+  var ob=document.getElementById('mob-out-btn');
+  if(!fb||!ob) return;
+  if(view==='form'){
+    fb.style.background='rgba(99,102,241,.2)';fb.style.color='#a5b4fc';
+    ob.style.background='transparent';ob.style.color='#475569';
+  } else {
+    ob.style.background='rgba(99,102,241,.2)';ob.style.color='#a5b4fc';
+    fb.style.background='transparent';fb.style.color='#475569';
+  }
+};
+
+// ── Chip toggle (supports single-select via 4th arg) ─────────────────────────
+window.toggleChip = function(el, group, cls, single){
+  if(single){
+    document.querySelectorAll('[data-g="'+group+'"]').forEach(function(c){
+      c.classList.remove('on-i','on-p','on-e','on-a','on-sky');
+    });
+    CS[group]=[];
+  }
+  var val=el.dataset.v;
+  var idx=CS[group].indexOf(val);
+  if(idx===-1){
+    CS[group].push(val);
+    el.classList.add(cls);
+  } else {
+    CS[group].splice(idx,1);
+    el.classList.remove('on-i','on-p','on-e','on-a','on-sky');
+  }
+  var hid=document.getElementById('f-'+group);
+  if(hid) hid.value=CS[group].join(', ');
+  // Trigger the right builder
+  if(group==='tplat') buildTrendPrompt();
+  else if(group==='svlen') buildScriptPrompt();
+  else if(group==='cfmt') buildCalPrompt();
+  else buildPrompt();
+};
+
+// ── Helper: get saved brand context summary ──────────────────────────────────
+function getBrandCtx(){
+  var raw; try{raw=localStorage.getItem(LS_KEY);}catch(e){return null;}
+  if(!raw) return null;
+  try{return JSON.parse(raw);}catch(e){return null;}
+}
+
+function brandHeader(){
+  var b=getBrandCtx();
+  if(!b||(!b.name&&!b.niche)) return '(No Brand Matrix saved — go to Tab 1 and save your brand first)\n\n';
+  return '## BRAND CONTEXT (from Brand Matrix)\n'+
+    'Brand   : '+(b.name||'—')+'\n'+
+    'Niche   : '+(b.niche||'—')+'\n'+
+    'Region  : '+(b.region||'—')+'\n'+
+    'Goal    : '+(b.goal||'—')+'\n'+
+    'Cadence : '+(b.freq||'—')+'\n'+
+    'Audience: '+(b.cs&&b.cs.audience?b.cs.audience.join(', '):'—')+'\n'+
+    'Tone    : '+(b.cs&&b.cs.tone?b.cs.tone.join(' + '):'—')+'\n'+
+    'Pillars : '+(b.cs&&b.cs.pillars?b.cs.pillars.join(', '):'—')+'\n\n';
+}
+
+// ── Universal copy helper ────────────────────────────────────────────────────
+window.copyById = function(outId, btnId, lblId){
+  var box=document.getElementById(outId);
+  var lbl=document.getElementById(lblId);
+  var btn=document.getElementById(btnId);
+  if(!box||!lbl||!btn) return;
+  var text=box.textContent||'';
+  if(!text||text.trim().startsWith('//')) return;
+  function done(){
+    btn.classList.add('copy-ok');lbl.textContent='Copied!';
+    setTimeout(function(){btn.classList.remove('copy-ok');btn.style.borderColor='';btn.style.color='';lbl.textContent='Copy';},2200);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fbCopy(text,done);});
+  } else { fbCopy(text,done); }
+};
+
+// ── Get Trend Ideas mini-prompt ───────────────────────────────────────────────
+window.getTrendIdeas = function(){
+  var b = getBrandCtx();
+  var niche    = b&&b.niche    ? b.niche    : '[niche tidak diset — isi Brand Matrix dulu]';
+  var region   = b&&b.region   ? b.region   : 'Global / Universal Audience';
+  var audience = b&&b.cs&&b.cs.audience&&b.cs.audience.length ? b.cs.audience.join(', ') : 'general audience';
+  var platforms= b&&b.cs&&b.cs.platforms&&b.cs.platforms.length ? b.cs.platforms.join(', ') : 'TikTok, Instagram Reels';
+
+  var miniPrompt =
+'Kamu adalah social media trend analyst.\n\n'+
+'Berikan saya 10 trending topic / trend format yang sedang atau akan viral\n'+
+'yang relevan untuk brand dengan profil berikut:\n\n'+
+'• Niche    : '+niche+'\n'+
+'• Region   : '+region+'\n'+
+'• Audience : '+audience+'\n'+
+'• Platform : '+platforms+'\n\n'+
+'Untuk setiap trend, berikan:\n'+
+'1. Nama trend (singkat, seperti yang dipakai di platform)\n'+
+'2. Stage sekarang: Breaking / Rising / Peak / Declining / Evergreen\n'+
+'3. Satu kalimat: kenapa ini relevan untuk niche di atas\n'+
+'4. Angle terbaik: Reactive / Authority / Humor / Brand Fit / Contrarian\n\n'+
+'Format output: tabel atau numbered list yang clear.\n'+
+'Fokus pada trend yang bisa dieksekusi dalam 48 jam ke depan.';
+
+  var out = document.getElementById('trend-ideas-out');
+  var btn = document.getElementById('trend-ideas-copy');
+  if(out){ out.textContent = miniPrompt; out.style.display='block'; }
+  if(btn){ btn.style.display='block'; }
+};
+
+window.copyTrendIdeas = function(){
+  var out = document.getElementById('trend-ideas-out');
+  var lbl = document.getElementById('tic-lbl');
+  var btn = document.getElementById('trend-ideas-copy');
+  if(!out) return;
+  var text = out.textContent||'';
+  function done(){
+    if(btn){ btn.style.borderColor='rgba(16,185,129,.35)'; btn.style.color='#6ee7b7'; }
+    if(lbl) lbl.textContent = 'Copied!';
+    setTimeout(function(){ if(btn){btn.style.borderColor='#1e293b';btn.style.color='#64748b';} if(lbl)lbl.textContent='Copy mini-prompt'; },2200);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){fbCopy(text,done);}); }
+  else { fbCopy(text,done); }
+};
+
+window.toggleMetricsGuide = function(){
+  var body  = document.getElementById('metrics-guide-body');
+  var arrow = document.getElementById('metrics-guide-arrow');
+  if(!body) return;
+  var open = body.style.display !== 'none';
+  body.style.display  = open ? 'none' : 'block';
+  if(arrow) arrow.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TAB 2 — VIRAL TREND JACKING
+// ─────────────────────────────────────────────────────────────────────────────
+var TREND_STAGE = {
+  'Breaking (0–6 hours)':   {urgency:'MAXIMUM — post within the hour. Speed beats polish. Raw UGC format preferred.',strategy:'Do NOT overthink. Pick the simplest possible angle. First-mover advantage is real.'},
+  'Rising (6–24 hours)':    {urgency:'HIGH — you have a few hours. Add one unique angle to differentiate from early adopters.',strategy:'Watch the top 5 videos already posted. Find the gap: what angle is missing? Fill that gap.'},
+  'Peak (1–3 days)':        {urgency:'MODERATE — competition is high. You MUST have a unique angle or superior production.',strategy:'Avoid direct replication. Use an Authority or Contrarian angle to cut through the noise.'},
+  'Declining (3–7 days)':   {urgency:'LOW — only post if you can add genuine authority, expertise, or a regional spin.',strategy:'Position as the "deeper take" or "what nobody is saying about this". Educator angle only.'},
+  'Evergreen / Recurring':  {urgency:'NONE — this trend comes back. Build a templated version you can repost each cycle.',strategy:'Create a "signature version" of this trend that is unmistakably yours. Own the recurring format.'}
+};
+
+var TREND_INTENT = {
+  'Reactive / Direct Participation': 'Participate directly in the trend format. Mirror the audio, visual style, and structure of top-performing videos. Speed is the priority.',
+  'Authority Angle / Educational Twist': 'Use the trending topic as a hook, then pivot to your expertise. Format: "Everyone is talking about [trend]. Here is what they are missing: [your insight]."',
+  'Humor Pivot / Sarcastic Spin': 'Subvert expectations. Use the trend format but deliver a punchline, ironic twist, or absurdist take that makes viewers laugh and share.',
+  'Brand Fit / Product Integration': 'Weave your product or niche naturally into the trend narrative. The integration must feel organic, not forced. Show, do not tell.',
+  'Contrarian / Debunk': 'Push back against the trend. Format: "Everyone is [doing trend]. Here is why that is wrong." High comment-bait. Requires confident, credible positioning.'
+};
+
+window.buildTrendPrompt = function(){
+  var trendEl=document.getElementById('t-trend');
+  var stageEl=document.getElementById('t-stage');
+  var intentEl=document.getElementById('t-intent');
+  var ctxEl=document.getElementById('t-context');
+  var outEl=document.getElementById('trend-out');
+  var cntEl=document.getElementById('tcnt');
+  if(!outEl) return;
+
+  var trend  = trendEl  ? trendEl.value.trim()  : '';
+  var stage  = stageEl  ? stageEl.value         : '';
+  var intent = intentEl ? intentEl.value        : '';
+  var ctx    = ctxEl    ? ctxEl.value.trim()    : '';
+  var plats  = CS.tplat.slice();
+
+  if(!trend&&!stage){
+    outEl.innerHTML='<span style="color:#1e293b;font-style:italic">// Fill the form to generate your trend prompt…</span>';
+    if(cntEl) cntEl.textContent='0 chars';
+    return;
+  }
+
+  var sd = stage  ? TREND_STAGE[stage]   : null;
+  var id = intent ? TREND_INTENT[intent] : null;
+
+  var platSigBlock = plats.length
+    ? plats.map(function(p){
+        var sig=PLATFORM[p];
+        if(!sig) return '  • '+p;
+        return '  • '+p+' — Top signals: '+sig.s1+' | '+sig.s2+'\n    Content tip: '+sig.tip;
+      }).join('\n')
+    : '  (No specific platform selected — apply universal best practices)';
+
+  var D='═'.repeat(58);
+
+  var prompt =
+brandHeader()+
+'## TASK: VIRAL TREND JACKING PROMPT\n'+
+D+'\n\n'+
+'### TREND INTELLIGENCE\n'+
+'Trend / Topic  : '+(trend||'[Not specified]')+'\n'+
+'Platform(s)    : '+(plats.length?plats.join(', '):'Not specified')+'\n'+
+'Trend Stage    : '+(stage||'Not specified')+'\n'+
+(sd?'Urgency Level  : '+sd.urgency+'\nStage Strategy : '+sd.strategy+'\n':'')+
+'Format Intent  : '+(intent||'Not specified')+'\n'+
+(id?'Intent Logic   : '+id+'\n':'')+
+(ctx?'\nAdditional Context:\n'+ctx+'\n':'')+
+'\n'+
+'### PLATFORM ALGORITHM SIGNALS\n'+
+platSigBlock+'\n\n'+
+D+'\n'+
+'## YOUR TASK\n\n'+
+'You are a senior social media strategist and viral content expert.\n'+
+'Using ALL context above, generate the following:\n\n'+
+'1. HOOK OPTIONS (generate 3 variations)\n'+
+'   Each hook must be platform-native, under 10 words, and use the\n'+
+'   defined Format Intent above. Label each: [Hook A], [Hook B], [Hook C]\n\n'+
+'2. CONTENT ANGLE BRIEF\n'+
+'   Describe in 3–5 sentences: the specific angle to take on this trend,\n'+
+'   what makes it differentiated, and why it will perform on the\n'+
+'   selected platform(s) given the current trend stage.\n\n'+
+'3. VIDEO STRUCTURE (30–60 second format)\n'+
+'   • 0–3s  : Hook (use one of the hooks above)\n'+
+'   • 3–15s : Trend participation / setup\n'+
+'   • 15–40s: Brand/niche angle delivery\n'+
+'   • 40–55s: Payoff / punchline / insight\n'+
+'   • Final : CTA optimized for '+( plats[0]||'the platform')+'\n\n'+
+'4. CAPTION + HASHTAG STRATEGY\n'+
+'   Write a caption under 150 characters. Then list 5–8 hashtags:\n'+
+'   mix of trending (2–3), niche (2–3), and branded (1).\n\n'+
+'5. POSTING URGENCY NOTE\n'+
+'   Based on the trend stage "'+stage+'", give a 1-sentence recommendation\n'+
+'   on whether to post immediately, schedule, or wait.\n\n'+
+D+'\n'+
+'## OUTPUT FORMAT: Use clear section headers matching the 5 points above.';
+
+  outEl.textContent=prompt;
+  if(cntEl) cntEl.textContent=prompt.length.toLocaleString()+' chars';
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TAB 3 — SCRIPT ARCHITECT
+// ─────────────────────────────────────────────────────────────────────────────
+var HOOK_FORMULAS = {
+  'Curiosity Gap':              {desc:'Open an information loop the brain must close.',example:'"Nobody talks about the real reason [X] happens…"',trigger:'Say or show something incomplete that creates immediate need-to-know.'},
+  'Pattern Interrupt':          {desc:'Break the visual or auditory scroll pattern instantly.',example:'Start mid-action, mid-sentence, or with an unexpected sound/visual.',trigger:'Viewer brain detects anomaly and pauses auto-scroll reflex. First frame must be jarring.'},
+  'Contrarian / Bold Claim':    {desc:'State something that challenges a mainstream belief.',example:'"Stop [common advice]. It is actually destroying your [result]."',trigger:'Both agreement (share) and disagreement (comment) are high-engagement reactions.'},
+  'Relatability Mirror (POV)':  {desc:'Mirror a universal experience of the target persona.',example:'"POV: You have been doing [X] for years and just found out you were wrong."',trigger:'Viewer sees themselves in the scenario. Identity resonance triggers saves.'},
+  'Problem / Solution Promise': {desc:'Name a specific pain point, then promise the fix.',example:'"If you struggle with [X], this is the only video you need to watch."',trigger:'Pain acknowledgement creates emotional contract. Viewer stays for the solution.'},
+  'Numeric Specificity':        {desc:'Lead with a specific number — implies research and credibility.',example:'"[X] things your [niche] is not telling you" or "[Y]% of people get this wrong."',trigger:'Specificity signals authority. Brain trusts numbers over vague claims.'},
+  'In-Media-Res (Mid-Action)':  {desc:'Start at the climax or result, no setup, no intro.',example:'Jump directly to the most dramatic or satisfying moment of the content.',trigger:'Completion instinct — viewer wants to know how you got there.'}
+};
+
+var VLEN_STRUCTURE = {
+  '15s': [{t:'0–2s',role:'HOOK'},{t:'2–10s',role:'CORE VALUE / PUNCHLINE'},{t:'10–15s',role:'CTA'}],
+  '30s': [{t:'0–3s',role:'HOOK'},{t:'3–10s',role:'SETUP / CONTEXT'},{t:'10–25s',role:'CORE VALUE'},{t:'25–30s',role:'CTA'}],
+  '60s': [{t:'0–3s',role:'HOOK'},{t:'3–10s',role:'TRUST DEPOSIT'},{t:'10–40s',role:'BODY (3 key points)'},{t:'40–55s',role:'RETENTION LOOP / RE-HOOK'},{t:'55–60s',role:'CTA'}],
+  '90s': [{t:'0–3s',role:'HOOK'},{t:'3–10s',role:'TRUST DEPOSIT'},{t:'10–20s',role:'POINT 1'},{t:'20–40s',role:'POINT 2'},{t:'40–70s',role:'POINT 3 + DEPTH'},{t:'70–85s',role:'RETENTION RE-HOOK'},{t:'85–90s',role:'CTA'}],
+  '3–5 min': [{t:'0–5s',role:'HOOK'},{t:'5–30s',role:'INTRO + TRUST DEPOSIT'},{t:'0:30–2:00',role:'MAIN BODY (multiple points)'},{t:'2:00–3:30',role:'DEEP DIVE / EXAMPLES'},{t:'3:30–4:30',role:'RETENTION LOOP'},{t:'Final 30s',role:'CTA + SOFT PLUG'}]
+};
+
+window.buildScriptPrompt = function(){
+  var topicEl=document.getElementById('s-topic');
+  var hookEl=document.getElementById('s-hook');
+  var styleEl=document.getElementById('s-style');
+  var ctaEl=document.getElementById('s-cta');
+  var outEl=document.getElementById('script-out');
+  var cntEl=document.getElementById('scnt');
+  if(!outEl) return;
+
+  var topic = topicEl ? topicEl.value.trim() : '';
+  var hook  = hookEl  ? hookEl.value         : '';
+  var style = styleEl ? styleEl.value        : '';
+  var cta   = ctaEl   ? ctaEl.value          : '';
+  var vlen  = CS.svlen[0]||'60s';
+
+  if(!topic){
+    outEl.innerHTML='<span style="color:#1e293b;font-style:italic">// Enter a content topic to generate your script prompt…</span>';
+    if(cntEl) cntEl.textContent='0 chars';
+    return;
+  }
+
+  var hf = hook  ? HOOK_FORMULAS[hook]  : null;
+  var vs = VLEN_STRUCTURE[vlen]||VLEN_STRUCTURE['60s'];
+
+  var structureBlock = vs.map(function(row){
+    return '   '+row.t+' '.repeat(Math.max(1,14-row.t.length))+'| '+row.role;
+  }).join('\n');
+
+  var D='═'.repeat(58);
+
+  var prompt =
+brandHeader()+
+'## TASK: VIDEO SCRIPT GENERATION\n'+
+D+'\n\n'+
+'### SCRIPT PARAMETERS\n'+
+'Content Topic  : '+topic+'\n'+
+'Video Length   : '+vlen+'\n'+
+'Hook Formula   : '+(hook||'Not specified')+'\n'+
+(hf?'Hook Logic     : '+hf.desc+'\nHook Example   : '+hf.example+'\nHook Trigger   : '+hf.trigger+'\n':'')+
+'Visual Style   : '+(style||'Not specified')+'\n'+
+'CTA Goal       : '+(cta||'Not specified')+'\n\n'+
+'### REQUIRED RETENTION ARCHITECTURE\n'+
+'   Timestamp      | Role\n'+
+'   '+'-'.repeat(40)+'\n'+
+structureBlock+'\n\n'+
+'### PATTERN INTERRUPT RULE\n'+
+'   Insert a new visual/audio/copy beat every 3–5 seconds.\n'+
+'   No segment should be static for more than 5 seconds.\n\n'+
+D+'\n'+
+'## YOUR TASK\n\n'+
+'You are a professional short-form video scriptwriter.\n'+
+'Generate a COMPLETE, production-ready script for the topic above.\n'+
+'Output as a table with these exact columns:\n\n'+
+'| Timestamp | Visual Direction | Spoken Script | On-Screen Text | Retention Note |\n\n'+
+'RULES for each column:\n'+
+'• Timestamp     : Match the structure above exactly\n'+
+'• Visual Direction: Specific camera angles, movements, cuts, B-roll instructions\n'+
+'• Spoken Script  : Word-for-word dialogue. Conversational. No filler words.\n'+
+'• On-Screen Text : Bold text overlays (key word, emoji, or stat)\n'+
+'• Retention Note : Why this beat keeps viewers watching (1 short phrase)\n\n'+
+'AFTER the table, also provide:\n'+
+'A) HOOK VARIANTS — 2 alternative hooks using the same formula\n'+
+'B) THUMBNAIL/COVER FRAME — describe the perfect freeze-frame for maximum CTR\n'+
+'C) CAPTION — under 150 chars, with CTA embedded\n\n'+
+D+'\n'+
+'## IMPORTANT: Every script beat must reflect the brand tone and audience persona\n'+
+'defined in the Brand Context section above.';
+
+  outEl.textContent=prompt;
+  if(cntEl) cntEl.textContent=prompt.length.toLocaleString()+' chars';
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TAB 4 — CONTENT CALENDAR
+// ─────────────────────────────────────────────────────────────────────────────
+window.buildCalPrompt = function(){
+  var periodEl=document.getElementById('c-period');
+  var ppwEl=document.getElementById('c-postsperweek');
+  var campEl=document.getElementById('c-campaign');
+  var outEl=document.getElementById('cal-out');
+  var cntEl=document.getElementById('ccnt');
+  if(!outEl) return;
+
+  var period   = periodEl ? periodEl.value      : '';
+  var ppw      = ppwEl    ? ppwEl.value         : '';
+  var campaign = campEl   ? campEl.value.trim() : '';
+  var formats  = CS.cfmt.slice();
+
+  if(!period&&!ppw){
+    outEl.innerHTML='<span style="color:#1e293b;font-style:italic">// Fill the form to generate your calendar prompt…</span>';
+    if(cntEl) cntEl.textContent='0 chars';
+    return;
+  }
+
+  var b=getBrandCtx();
+  var pillarsFromBrand = b&&b.cs&&b.cs.pillars&&b.cs.pillars.length
+    ? b.cs.pillars
+    : ['Awareness / Viral','Authority / Educational','Conversion / Hard Sell','Community / Relatable'];
+
+  var pillarRuleBlock = pillarsFromBrand.map(function(p){
+    return '  • '+p+(PILLAR_RATIO[p]?' — '+PILLAR_RATIO[p]:'');
+  }).join('\n');
+
+  var D='═'.repeat(58);
+
+  var prompt =
+brandHeader()+
+'## TASK: CONTENT CALENDAR GENERATION\n'+
+D+'\n\n'+
+'### CALENDAR PARAMETERS\n'+
+'Planning Period : '+( period||'Not specified')+'\n'+
+'Posts Per Week  : '+(ppw||'Not specified')+'\n'+
+'Content Formats : '+(formats.length?formats.join(', '):'Not specified')+'\n'+
+(campaign?'Campaign Focus  : '+campaign+'\n':'')+'\n'+
+'### CONTENT PILLAR RATIO TO ENFORCE\n'+
+pillarRuleBlock+'\n\n'+
+'### DISTRIBUTION RULE\n'+
+'  Total posts must be distributed across pillars at the ratios above.\n'+
+'  Example for 4 posts/week: 2–3 Awareness, 1 Authority, 0–1 Conversion.\n'+
+'  Never schedule 2 Conversion posts in a row. Always buffer with Awareness.\n\n'+
+D+'\n'+
+'## YOUR TASK\n\n'+
+'You are a senior social media strategist. Build a complete content calendar\n'+
+'for the period: '+period+'\n\n'+
+'Output as a structured table with these EXACT columns:\n\n'+
+'| Day / Date | Pillar | Format | Topic / Concept | Hook (one line) | Platform | CTA | Notes |\n\n'+
+'RULES:\n'+
+'• Every row = 1 post\n'+
+'• Enforce the pillar ratio strictly across the full calendar\n'+
+'• Vary formats — do not repeat the same format on consecutive days\n'+
+'• Topics must be specific and actionable (not generic like "skincare tips")\n'+
+'• Hooks must be under 10 words and use a validated hook formula\n'+
+'• For Conversion posts: include a specific offer, product, or CTA goal\n'+
+(campaign?'• All content must support the campaign focus: '+campaign+'\n':'')+'\n'+
+'AFTER the table, provide:\n'+
+'A) WEEKLY THEME SUMMARY — 1-line description of each week\'s strategic focus\n'+
+'B) TOP 3 PRIORITY POSTS — which posts have the highest viral/conversion potential\n'+
+'C) BATCH SHOOTING PLAN — group posts that can be shot in a single session\n\n'+
+D+'\n'+
+'## All content must reflect the brand tone, niche, and audience from Brand Context above.';
+
+  outEl.textContent=prompt;
+  if(cntEl) cntEl.textContent=prompt.length.toLocaleString()+' chars';
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TAB 5 — ANALYTICS & AUDIT (Diagnostic Decision Tree)
+// ─────────────────────────────────────────────────────────────────────────────
+var PLATFORM_BENCHMARKS = {
+  'TikTok':           {compGood:70,compWarn:40,saveRate:0.03,shareRate:0.02,followRate:0.005},
+  'Instagram Reels':  {compGood:60,compWarn:35,saveRate:0.04,shareRate:0.03,followRate:0.004},
+  'YouTube Shorts':   {compGood:80,compWarn:50,saveRate:0.02,shareRate:0.01,followRate:0.006},
+  'Instagram Feed':   {compGood:100,compWarn:100,saveRate:0.05,shareRate:0.02,followRate:0.003},
+  'LinkedIn':         {compGood:100,compWarn:100,saveRate:0.03,shareRate:0.04,followRate:0.01}
+};
+
+function diagnose(views,comp,saves,shares,comments,follows,likes,platform){
+  var issues=[];
+  var bench=PLATFORM_BENCHMARKS[platform]||PLATFORM_BENCHMARKS['TikTok'];
+  var saveRate  = views>0?(saves/views)*100:0;
+  var shareRate = views>0?(shares/views)*100:0;
+  var followRate= views>0?(follows/views)*100:0;
+  var commentRate=views>0?(comments/views)*100:0;
+
+  // Hook failure
+  if(views<500) issues.push({code:'HOOK_KILL',label:'🚨 Hook Failure — No Distribution Triggered',detail:'Views below 500 = algorithm test batch failed. The first 3 seconds did not generate enough watch time to trigger wider distribution. Fix: Rewrite the hook entirely using Pattern Interrupt or Curiosity Gap formula.'});
+  else if(views<2000) issues.push({code:'HOOK_WEAK',label:'⚠ Weak Hook — Limited Distribution',detail:'Views between 500–2000 = hook generated minimal signal. Algorithm tested the content but did not expand. Fix: Test 3 new hook variants. Consider a stronger opening frame or audio cue.'});
+
+  // Completion / body failure
+  if(comp>0&&comp<bench.compWarn) issues.push({code:'BODY_FAIL',label:'🚨 Body Failure — Audience Dropped Before Payoff',detail:'Completion rate '+comp+'% is below the '+bench.compWarn+'% warning threshold for '+platform+'. Viewers left before your CTA. Fix: Add a retention hook (re-hook sentence or visual cut) at the 10-second and 25-second marks. Tighten the body — remove any section with no new information.'});
+  else if(comp>0&&comp<bench.compGood) issues.push({code:'BODY_WARN',label:'⚠ Below-Target Completion Rate',detail:'Completion rate '+comp+'% is below the '+bench.compGood+'% target for '+platform+'. Fix: Identify the exact drop-off timestamp in your analytics. Diagnose that specific second and rebuild from there.'});
+
+  // Save rate failure
+  if(views>500&&saveRate<(bench.saveRate*100)) issues.push({code:'SAVE_LOW',label:'⚠ Low Save Rate — Content Lacks Perceived Value',detail:'Save rate '+saveRate.toFixed(2)+'% is below the '+( bench.saveRate*100).toFixed(1)+'% benchmark. Viewers watched but did not bookmark. Fix: Add an explicit "save this for later" CTA at the 80% mark. Reframe the content as a resource or checklist rather than entertainment.'});
+
+  // Share/DM failure
+  if(views>500&&shareRate<(bench.shareRate*100)) issues.push({code:'SHARE_LOW',label:'⚠ Low Share Rate — Content Not DM-Worthy',detail:'Share rate '+shareRate.toFixed(2)+'% is below benchmark. Viewers are not sending this to others. Fix: Add a "send this to someone who [pain point]" CTA. Reframe the hook with higher emotional or identity resonance — shareability is about how it makes the sender look to the recipient.'});
+
+  // No follow conversion
+  if(views>1000&&followRate<(bench.followRate*100)) issues.push({code:'FOLLOW_LOW',label:'⚠ No Follow Conversion — Brand Identity Signal Missing',detail:'High views but low follow rate = viewers enjoyed the content but saw no reason to follow. Fix: Add a brand identity statement in the first 10 seconds ("I post [X] for [audience] every week"). Include a series promise CTA ("follow for more [niche] tips every [day]").'});
+
+  // Good views + low comments
+  if(views>1000&&commentRate<0.5) issues.push({code:'COMMENT_LOW',label:'ℹ Low Comment Rate — No Conversation Trigger',detail:'Comments are below 0.5% of views. Fix: End with a binary-choice or fill-in-the-blank question ("Comment A if you agree, B if you don\'t"). Alternatively, ask for a self-identification ("comment your [relevant answer]").'});
+
+  // High saves + low views = SEO issue
+  if(saves>10&&views<1000) issues.push({code:'SEO_FAIL',label:'⚠ Great Content, Bad Distribution — SEO/Hashtag Failure',detail:'High saves relative to low views = the content is valuable but not being surfaced. Fix: Audit your hashtag strategy. Ensure the primary keyword appears in spoken audio AND on-screen text (search indexing). Re-post with an optimized caption and different hashtag mix.'});
+
+  if(issues.length===0&&views>0){
+    issues.push({code:'HEALTHY',label:'✅ No Critical Failures Detected',detail:'Metrics appear within normal range. If growth is still slow, the issue may be content-audience mismatch. Run a pillar audit: check that 60% of your recent posts are Awareness/Viral content, not Conversion or Educational content.'});
+  }
+
+  return issues;
+}
+
+window.buildAuditPrompt = function(){
+  var elV=document.getElementById('a-views');
+  var elC=document.getElementById('a-comp');
+  var elS=document.getElementById('a-saves');
+  var elSh=document.getElementById('a-shares');
+  var elCm=document.getElementById('a-comments');
+  var elF=document.getElementById('a-follows');
+  var elL=document.getElementById('a-likes');
+  var elP=document.getElementById('a-profile');
+  var elPost=document.getElementById('a-post');
+  var elPlat=document.getElementById('a-platform');
+  var views    = elV   ? (parseInt(elV.value)||0)   : 0;
+  var comp     = elC   ? (parseFloat(elC.value)||0) : 0;
+  var saves    = elS   ? (parseInt(elS.value)||0)   : 0;
+  var shares   = elSh  ? (parseInt(elSh.value)||0)  : 0;
+  var comments = elCm  ? (parseInt(elCm.value)||0)  : 0;
+  var follows  = elF   ? (parseInt(elF.value)||0)   : 0;
+  var likes    = elL   ? (parseInt(elL.value)||0)   : 0;
+  var profile  = elP   ? (parseInt(elP.value)||0)   : 0;
+  var post     = elPost ? elPost.value.trim()        : '';
+  var platform = elPlat ? elPlat.value               : '';
+  var outEl    = document.getElementById('audit-out');
+  var cntEl    = document.getElementById('acnt');
+  var diagBox  = document.getElementById('diagnosis-box');
+  var diagTxt  = document.getElementById('diagnosis-txt');
+  if(!outEl) return;
+
+  if(!views&&!comp&&!saves){
+    outEl.innerHTML='<span style="color:#1e293b;font-style:italic">// Enter your metrics to generate the diagnostic prompt…</span>';
+    if(cntEl) cntEl.textContent='0 chars';
+    if(diagBox) diagBox.style.display='none';
+    return;
+  }
+
+  var issues = diagnose(views,comp,saves,shares,comments,follows,likes,platform);
+
+  // Show auto-diagnosis box
+  if(diagBox&&diagTxt){
+    diagTxt.innerHTML = issues.map(function(i){return '<div style="margin-bottom:6px"><strong>'+i.label+'</strong></div>';}).join('');
+    diagBox.style.display='block';
+  }
+
+  var saveRate   = views>0?((saves/views)*100).toFixed(2):0;
+  var shareRate  = views>0?((shares/views)*100).toFixed(2):0;
+  var followRate = views>0?((follows/views)*100).toFixed(2):0;
+  var engRate    = views>0?(((likes+comments+saves+shares)/views)*100).toFixed(2):0;
+
+  var diagBlock = issues.map(function(i,n){
+    return 'ISSUE '+(n+1)+': '+i.label+'\n'+'DETAIL  : '+i.detail;
+  }).join('\n\n');
+
+  var D='═'.repeat(58);
+
+  var prompt =
+brandHeader()+
+'## TASK: CONTENT PERFORMANCE AUDIT & REMAKE BRIEF\n'+
+D+'\n\n'+
+'### RAW PERFORMANCE METRICS\n'+
+'Post Description : '+(post||'Not specified')+'\n'+
+'Platform         : '+(platform||'Not specified')+'\n'+
+'Total Views      : '+views.toLocaleString()+'\n'+
+'Completion Rate  : '+comp+'%\n'+
+'Saves            : '+saves+' ('+saveRate+'% save rate)\n'+
+'Shares / DM Sends: '+shares+' ('+shareRate+'% share rate)\n'+
+'Comments         : '+comments+'\n'+
+'Likes            : '+likes+'\n'+
+'New Follows      : '+follows+' ('+followRate+'% follow rate)\n'+
+'Profile Visits   : '+profile+'\n'+
+'Total Eng. Rate  : '+engRate+'%\n\n'+
+'### AUTO-DIAGNOSED FAILURE MODES\n'+
+diagBlock+'\n\n'+
+D+'\n'+
+'## YOUR TASK\n\n'+
+'You are a data-driven social media strategist and content auditor.\n'+
+'Based on the metrics and diagnosed failure modes above, provide:\n\n'+
+'1. ROOT CAUSE ANALYSIS\n'+
+'   Write a 3–5 sentence diagnosis explaining WHY this post underperformed.\n'+
+'   Be specific to the metric failures. Cite the exact numbers.\n\n'+
+'2. FAILURE MODE PRIORITY\n'+
+'   Rank the identified issues in order of impact.\n'+
+'   Which single fix would produce the biggest improvement?\n\n'+
+'3. REMAKE BRIEF\n'+
+'   Provide a complete brief for remaking this content:\n'+
+'   • New Hook (write 2 options using the recommended formula)\n'+
+'   • Body Structure Changes (specific timestamp-level edits)\n'+
+'   • CTA Rewrite (new call to action with exact wording)\n'+
+'   • Visual/Format Changes (production adjustments to make)\n\n'+
+'4. A/B TEST PLAN\n'+
+'   Suggest 2 specific variables to test in the next post.\n'+
+'   Format: "Test A vs B. Measure: [metric]. Success = [threshold]."\n\n'+
+'5. CONTENT PIVOT OPTION\n'+
+'   If this topic is not worth remaking, suggest an alternative\n'+
+'   content direction that would better serve the brand goals.\n\n'+
+D+'\n'+
+'## Base all recommendations on the Brand Context and platform benchmarks above.';
+
+  outEl.textContent=prompt;
+  if(cntEl) cntEl.textContent=prompt.length.toLocaleString()+' chars';
+};
+
+// ── Prompt builder ────────────────────────────────────────────────────────────
+window.buildPrompt = function(){
+  var fName=document.getElementById('f-name');
+  var fReg =document.getElementById('f-region');
+  var fNi  =document.getElementById('f-niche');
+  var fGoal=document.getElementById('f-goal');
+  var fFreq=document.getElementById('f-freq');
+  var outEl=document.getElementById('out-box');
+  var cntEl=document.getElementById('char-cnt');
+  if(!fName||!outEl) return;
+
+  var name  = fName.value.trim();
+  var region= fReg  ? fReg.value  : '';
+  var niche = fNi   ? fNi.value   : '';
+  var goal  = fGoal ? fGoal.value : '';
+  var freq  = fFreq ? fFreq.value : '';
+
+  if(!name&&!region&&!niche){
+    outEl.innerHTML='<span style="color:#1e293b;font-style:italic">// Complete the Brand Matrix to generate your context prompt…</span>';
+    if(cntEl) cntEl.textContent='0 chars';
+    return;
+  }
+
+  var rd = region ? REGION[region]      : null;
+  var nd = niche  ? NICHE[niche]        : null;
+  var gd = goal   ? GOAL_CONTEXT[goal]  : null;
+  var fd = freq   ? FREQ_CONTEXT[freq]  : null;
+
+  // Platform block
+  var platBlock = CS.platforms.length
+    ? CS.platforms.map(function(p){
+        var sig=PLATFORM[p];
+        if(!sig) return '  • '+p;
+        return '  • '+p+'\n    Signal 1 : '+sig.s1+'\n    Signal 2 : '+sig.s2+'\n    Signal 3 : '+sig.s3+'\n    Content Tip: '+sig.tip;
+      }).join('\n\n')
+    : '  (No platforms selected — add platforms for algorithm-specific guidance)';
+
+  // Pillar block
+  var pillarBlock = CS.pillars.length
+    ? CS.pillars.map(function(p){
+        return '  • '+p+(PILLAR_RATIO[p]?' — '+PILLAR_RATIO[p]:'');
+      }).join('\n')
+    : '  (No pillars selected)';
+
+  // Audience — split demo vs psycho for LLM clarity
+  var demog  = CS.audience.filter(function(v){ return ['Gen Z (13–24)','Millennial (25–38)','Gen X (39–54)','Pelajar / Mahasiswa','Orang Tua / Parents','Profesional Karir','Ibu Rumah Tangga'].indexOf(v)!==-1; });
+  var psycho = CS.audience.filter(function(v){ return demog.indexOf(v)===-1; });
+
+  var D = '═'.repeat(58);
+
+  var prompt =
+'## BRAND CONTEXT — SYSTEM PROMPT\n'+
+'## Paste as permanent operating context in any LLM session.\n'+
+'## 📎 Have a Brand Guideline PDF? Attach it to the chat before sending this.\n'+
+D+'\n\n'+
+
+'### ① BRAND IDENTITY\n'+
+'Brand / Creator : '+(name||'[Not set]')+'\n'+
+'Niche           : '+(niche||'[Not set]')+'\n'+
+'Content Goal    : '+(goal||'[Not set]')+'\n'+
+'Posting Cadence : '+(freq||'[Not set]')+'\n\n'+
+
+(rd
+? '### ② REGION & MARKET INTELLIGENCE\n'+
+  'Market          : '+rd.flag+' '+region+'\n'+
+  'Comms Style     : '+rd.style+'\n'+
+  'Algorithm Notes : '+rd.algo+'\n'+
+  'Recommended Hooks: '+rd.hooks+'\n\n'
+: '')+
+
+'### ③ TARGET AUDIENCE PERSONA\n'+
+'Demographics    : '+(demog.length  ? demog.join(', ')  : '[Not specified]')+'\n'+
+'Psychographics  : '+(psycho.length ? psycho.join(', ') : '[Not specified]')+'\n'+
+'Tone of Voice   : '+(CS.tone.length? CS.tone.join(' + '): '[Not specified]')+'\n\n'+
+
+'### ④ CONTENT PILLARS & DISTRIBUTION RATIO\n'+
+pillarBlock+'\n\n'+
+
+'### ⑤ PLATFORM ALGORITHM CONTEXT\n'+
+platBlock+'\n\n'+
+
+(nd
+? '### ⑥ NICHE-SPECIFIC INTELLIGENCE\n'+nd+'\n\n'
+: '')+
+
+D+'\n'+
+'### OPERATING RULES — FOLLOW IN EVERY OUTPUT\n\n'+
+
+'RULE 1 — VOICE CONSISTENCY\n'+
+'  All copy must reflect the tone(s) defined above.\n'+
+'  '+(CS.tone.length>1?'Multiple tones selected — blend them contextually.\n  E.g. "'+CS.tone[0]+'" for hooks, "'+CS.tone[CS.tone.length-1]+'" for body/CTA.'
+    :'Never default to generic corporate language. Stay on-brand.')+'\n\n'+
+
+'RULE 2 — AUDIENCE OBSESSION\n'+
+'  Every hook, script, and idea must speak directly to the\n'+
+'  pain points and desires of the defined persona.\n'+
+'  Make them feel SEEN before you sell anything.\n\n'+
+
+'RULE 3 — ALGORITHM ALIGNMENT\n'+
+'  Optimize all outputs for the platform signals listed above.\n'+
+'  → TikTok         : Completion rate (70% gate) + saves\n'+
+'  → Instagram Reels: DM shareability + watch time\n'+
+'  → YouTube Shorts : Completion rate + loop/replay rate\n'+
+'  → Instagram Feed : Saves per reach + carousel structure\n'+
+'  → LinkedIn       : Dwell time + comment thread depth\n\n'+
+
+'RULE 4 — RETENTION ARCHITECTURE (all video scripts)\n'+
+'  • 0–3s   : HOOK — pattern interrupt or curiosity gap\n'+
+'  • 3–10s  : TRUST DEPOSIT — immediate value delivery\n'+
+'  • 10–25s : BODY — 1 key insight per 3–5 seconds\n'+
+'  • 25–45s : RETENTION LOOP — re-hook before drop-off\n'+
+'  • Final  : CTA — specific action (save/comment/follow)\n\n'+
+
+'RULE 5 — PILLAR BALANCE\n'+
+'  Maintain the content funnel ratio from ④ above.\n'+
+'  Do not over-index on conversion/selling content.\n\n'+
+
+(gd ? 'RULE 6 — GOAL ALIGNMENT\n  '+gd+'\n\n' : '')+
+(fd ? 'RULE 7 — POSTING FREQUENCY STRATEGY\n  '+fd+'\n\n' : '')+
+
+D+'\n'+
+'## END BRAND CONTEXT — APPEND YOUR TASK PROMPT BELOW';
+
+  outEl.textContent=prompt;
+  if(cntEl) cntEl.textContent=prompt.length.toLocaleString()+' chars';
+};
+
+// ── Save ──────────────────────────────────────────────────────────────────────
+window.saveBrand = function(){
+  var n=(document.getElementById('f-name')||{}).value||'';
+  var r=(document.getElementById('f-region')||{}).value||'';
+  var ni=(document.getElementById('f-niche')||{}).value||'';
+  if(!n&&!r&&!ni){showToast('⚠ Fill at least one field before saving.','#f59e0b','i-alert');return;}
+  var data={
+    name:n, region:r, niche:ni,
+    goal: (document.getElementById('f-goal')||{}).value||'',
+    freq: (document.getElementById('f-freq')||{}).value||'',
+    cs:{audience:CS.audience.slice(),tone:CS.tone.slice(),pillars:CS.pillars.slice(),platforms:CS.platforms.slice()}
+  };
+  try{localStorage.setItem(LS_KEY,JSON.stringify(data));}catch(e){}
+  var btn=document.getElementById('save-btn');
+  if(btn){btn.classList.add('do-glow');setTimeout(function(){btn.classList.remove('do-glow');},700);}
+  showToast('Brand Matrix saved to LocalStorage.','#10b981','i-check');
+  updateStatus(data);
+};
+
+// ── Load ──────────────────────────────────────────────────────────────────────
+function loadBrand(){
+  var raw; try{raw=localStorage.getItem(LS_KEY);}catch(e){return;}
+  if(!raw) return;
+  var d; try{d=JSON.parse(raw);}catch(e){return;}
+  function setVal(id,v){var el=document.getElementById(id);if(el&&v)el.value=v;}
+  setVal('f-name',d.name);setVal('f-region',d.region);setVal('f-niche',d.niche);
+  setVal('f-goal',d.goal);setVal('f-freq',d.freq);
+  if(d.cs){
+    var CLS={audience:'on-i',tone:'on-p',pillars:'on-e',platforms:'on-sky'};
+    Object.keys(CLS).forEach(function(g){
+      var vals=d.cs[g]||[];
+      CS[g]=vals.slice();
+      vals.forEach(function(v){
+        var el=document.querySelector('[data-g="'+g+'"][data-v="'+v+'"]');
+        if(el) el.classList.add(CLS[g]);
+      });
+      var hid=document.getElementById('f-'+g);
+      if(hid) hid.value=vals.join(', ');
+    });
+  }
+  buildPrompt();
+  updateStatus(d);
+}
+
+// ── Clear ─────────────────────────────────────────────────────────────────────
+window.clearBrand = function(){
+  if(!confirm('Clear all Brand Matrix data? This cannot be undone.')) return;
+  try{localStorage.removeItem(LS_KEY);}catch(e){}
+  ['f-name','f-region','f-niche','f-goal','f-freq'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value='';
+  });
+  ['audience','tone','pillars','platforms'].forEach(function(g){
+    CS[g]=[];
+    document.querySelectorAll('[data-g="'+g+'"]').forEach(function(c){c.classList.remove('on-i','on-p','on-e','on-a','on-sky');});
+    var hid=document.getElementById('f-'+g);if(hid)hid.value='';
+  });
+  buildPrompt();
+  updateStatus(null);
+  showToast('Brand Matrix cleared.','#64748b','i-trash');
+};
+
+// ── Status bar ────────────────────────────────────────────────────────────────
+function updateStatus(d){
+  var dot=document.getElementById('sdot');
+  var txt=document.getElementById('stxt');
+  if(!dot||!txt) return;
+  if(d&&(d.name||d.niche||d.region)){
+    dot.style.background='#10b981';txt.style.color='#059669';
+    txt.textContent=d.name||d.niche||d.region;
+  } else {
+    dot.style.background='#1e293b';txt.style.color='#475569';
+    txt.textContent='No brand loaded';
+  }
+}
+
+// ── Copy ──────────────────────────────────────────────────────────────────────
+window.copyPrompt = function(){
+  var box=document.getElementById('out-box');
+  var lbl=document.getElementById('copy-lbl');
+  var btn=document.getElementById('copy-btn');
+  if(!box||!lbl||!btn) return;
+  var text=box.textContent||'';
+  if(!text||text.indexOf('Complete the Brand Matrix')!==-1) return;
+  function done(){
+    btn.classList.add('copy-ok');lbl.textContent='Copied!';
+    setTimeout(function(){btn.classList.remove('copy-ok');btn.style.borderColor='';btn.style.color='';lbl.textContent='Copy';},2200);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fbCopy(text,done);});
+  } else { fbCopy(text,done); }
+};
+function fbCopy(text,cb){
+  var el=document.createElement('textarea');
+  el.value=text;el.style.cssText='position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(el);el.focus();el.select();
+  try{document.execCommand('copy');if(cb)cb();}catch(e){}
+  document.body.removeChild(el);
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg,color,iconId){
+  var t=document.getElementById('save-toast');
+  if(!t) return;
+  t.style.color=color;
+  t.innerHTML='<svg width="13" height="13" style="color:'+color+';flex-shrink:0"><use href="#'+iconId+'"/></svg><span style="margin-left:6px">'+msg+'</span>';
+  t.style.display='flex';
+  clearTimeout(t._tid);
+  t._tid=setTimeout(function(){t.style.display='none';},3000);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',function(){
+  var isMob = window.innerWidth < 768;
+  if(isMob){
+    var tb = document.getElementById('mob-topbar');
+    var tn = document.getElementById('mob-tabnav');
+    if(tb) tb.style.display='flex';
+    if(tn) tn.style.display='flex';
+  }
+  loadBrand();
+  mobToggle('form');
+});
+
+window.addEventListener('resize',function(){
+  var isMob = window.innerWidth < 768;
+  var tb = document.getElementById('mob-topbar');
+  var tn = document.getElementById('mob-tabnav');
+  var ds = document.getElementById('desktop-sidebar');
+  if(isMob){
+    if(tb) tb.style.display='flex';
+    if(tn) tn.style.display='flex';
+    if(ds) ds.style.display='none';
+  } else {
+    if(tb) tb.style.display='none';
+    if(tn) tn.style.display='none';
+    if(ds) ds.style.display='flex';
+  }
+});
+
+})();
+</script>
+</body>
+</html>
